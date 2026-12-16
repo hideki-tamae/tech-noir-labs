@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AlexaCredit from "@/components/site/AlexaCredit";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Section from "@/components/site/Section";
@@ -369,7 +370,7 @@ export default function Home() {
             <p className="mt-2 text-sm text-ink-mute">ETHGlobal Tokyo 2026（チーム出場）</p>
             <p className="mt-4 flex-1 text-ink-soft">
               AIは準備し、公開は人が決める。AIと人の承認設計を形にしたプロダクトです。
-              Amazon.comのイギリスとアメリカでAlexaを担当した現役エンジニア、Thomasと共に出場しました。
+              <AlexaCredit end="共に出場しました。" />
             </p>
           </article>
           <article className="flex flex-col border border-line bg-paper p-7">

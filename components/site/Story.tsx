@@ -62,6 +62,7 @@ export default function Story() {
             <span className="ph">既存の</span>
             <span className="ph">支援制度だけでは</span>
             <span className="ph">対応しきれない、</span>
+            <span className="ph">声が届かない</span>
             <span className="ph">複雑な</span>
             <span className="ph">社会課題が</span>
             <span className="ph">ありました。</span>
@@ -80,6 +81,7 @@ export default function Story() {
             <span className="ph">大切な人を、</span>
             <span className="ph">助けることが</span>
             <span className="ph">できなかった。</span>
+            <br />
             <span className="ph">その後悔と</span>
             <span className="ph">無念は、</span>
             <span className="ph">今も</span>
@@ -107,7 +109,7 @@ export default function Story() {
             <span className="ph">困難を</span>
             <span className="ph">抱える人や</span>
             <span className="ph">家族を支える</span>
-            <span className="ph">仕組み</span>
+            <span className="ph">社会の仕組み</span>
             <span className="ph">そのものを</span>
             <span className="ph">変えたいと</span>
             <span className="ph">考え、</span>

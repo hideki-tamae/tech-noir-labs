@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AlexaCredit from "@/components/site/AlexaCredit";
 import Image from "next/image";
 import { BookingCta } from "@/components/site/Cta";
 import Story from "@/components/site/Story";
@@ -18,10 +19,10 @@ const values = [
   ["VALUE 03", "信頼を、成果につなげる。", "できたこと・できないことを正直に伝え、改善を続ける。"],
 ];
 
-const timeline = [
+const timeline: [string, React.ReactNode][] = [
   ["2019年12月", "株式会社Limelien（資本金500万円・資本準備金2,000万円）を創業。"],
   ["2020年11月", "ソフトバンク ONE SHIP に加盟（株式会社Limelien）。"],
-  ["2026年9月", "ETHGlobal Tokyo 2026 にチームで出場（ReleaseKey）。Amazon.comのイギリスとアメリカでAlexaを担当した現役エンジニア、Thomasと共に。"],
+  ["2026年9月", <>ETHGlobal Tokyo 2026 にチームで出場（ReleaseKey）。<AlexaCredit end="共に。" /></>],
   ["2026年11月", "「はじめての Claude Code 実演セミナー」で講師を担当。"],
   ["2026年12月", "株式会社Limelienを退任。Tech Noir Labs として活動。"],
 ];

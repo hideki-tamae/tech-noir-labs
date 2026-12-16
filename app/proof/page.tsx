@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AlexaCredit from "@/components/site/AlexaCredit";
 import Image from "next/image";
 import Link from "next/link";
 import { BookingCta } from "@/components/site/Cta";
@@ -36,7 +37,7 @@ type Item = {
   logo?: "ethglobal" | "zenn" | "line" | "hubspot" | "n8n";
   flow?: FlowStep[];
   role?: string;
-  body: string;
+  body: React.ReactNode;
   image?: { src: string; alt: string; width: number; height: number; note?: string; href?: string; className?: string };
   links?: { href: string; label: string }[];
 };
@@ -247,7 +248,7 @@ const hack: Item[] = [
     name: "ReleaseKey",
     meta: "ETHGlobal Tokyo 2026（チーム出場）",
     logo: "ethglobal",
-    body: "AIが準備し、公開は人が決める。AIと人の承認設計を形にした提出物です。Amazon.comのイギリスとアメリカでAlexaを担当した現役エンジニア、Thomasと共に出場しました。提出後も改良を続け、契約16件・サーバー92件の自動テストに合格しています（2026年12月16日に確認）。",
+    body: <>AIが準備し、公開は人が決める。AIと人の承認設計を形にした提出物です。<AlexaCredit end="共に出場しました。" />提出後も改良を続け、契約16件・サーバー92件の自動テストに合格しています（2026年12月16日に確認）。</>,
   },
   {
     name: "Engawa（縁側）",
