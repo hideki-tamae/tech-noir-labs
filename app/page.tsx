@@ -9,6 +9,18 @@ import OwnSystems from "@/components/site/OwnSystems";
 import {
   AILA_VIDEO_URL,
   AMAZON_AUTHOR_URL,
+  ENGAWA_URL,
+  TOUKA_URL,
+  SOLUNA_URL,
+  SOLUNA_CLAIM_URL,
+  NFT_GALLERY_URL,
+  NFT_COLLECTION_URL,
+  HAIS_VOICE_URL,
+  HAIS_URL,
+  GAME_DEMO_URL,
+  FUKUGYO_SENSEI_URL,
+  JSBS_AWARD_URL,
+  NOTE_URL,
   CONSULT_MINUTES,
   NFT_SHOWCASE_URL,
   PLANETARIUM_URL,
@@ -218,7 +230,7 @@ export default function Home() {
             <p className="mt-2 text-sm text-ink-mute">ETHGlobal Tokyo 2026（チーム出場）</p>
             <p className="mt-4 flex-1 text-ink-soft">
               AIは準備し、公開は人が決める。AIと人の承認設計を形にしたプロダクトです。
-              AmazonのイギリスとアメリカでAlexaを担当したエンジニア、Thomasと共に出場しました。
+              Amazon.comのイギリスとアメリカでAlexaを担当した現役エンジニア、Thomasと共に出場しました。
             </p>
           </article>
           <article className="flex flex-col border border-line bg-paper p-7">
@@ -231,6 +243,14 @@ export default function Home() {
             <p className="mt-4 flex-1 text-ink-soft">
               支援の「引き継ぎ」を扱うツール。ハッカソンに提出しました。
             </p>
+            <a
+              href={ENGAWA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
+            >
+              Zennで作品ページを見る<span className="sr-only">（Engawa・新しいタブ）</span>
+            </a>
           </article>
           <article className="flex flex-col border border-line bg-paper p-7">
             <p className="inline-block self-start border border-gold px-2 py-0.5 text-xs font-semibold text-gold">
@@ -283,7 +303,7 @@ export default function Home() {
             />
             <p className="text-xs font-semibold tracking-[0.2em] text-gold">BROWSER GAME</p>
             <h3 className="mt-3 text-xl font-bold">A.I.L.A. FIGHTERS</h3>
-            <p className="mt-3 flex-1 text-ink-soft">ブラウザで遊べる3D格闘ゲーム。社会課題の象徴を、倒すのではなく「浄化」します。</p>
+            <p className="mt-3 flex-1 text-ink-soft">ブラウザで遊べる3D格闘ゲーム。社会課題の象徴と向き合い、倒すのではなく解きほぐします。</p>
             <a
               href={AILA_VIDEO_URL}
               target="_blank"
@@ -326,31 +346,153 @@ export default function Home() {
             <p className="text-xs font-semibold tracking-[0.2em] text-gold">MUSIC ALBUM</p>
             <h3 className="mt-3 text-xl font-bold">冬空の灯</h3>
             <p className="mt-3 flex-1 text-ink-soft">田前 秀樹の音楽アルバム（Touka no Akari）。</p>
-          </article>
-          <article className="relative flex flex-col border border-line bg-paper p-6">
-            <p className="text-xs font-semibold tracking-[0.2em] text-gold">HYPER ASSET INTEGRITY SYSTEM</p>
-            <h3 className="mt-3 text-xl font-bold">HAIS（命の家計簿）</h3>
-            <p className="mt-3 flex-1 text-ink-soft">声などから、見えにくい痛みや負担を記録できるデータにすることを目指す仕組みです。医療上の診断を行うものではありません。</p>
-          </article>
-          <article className="relative flex flex-col border border-line bg-paper p-6">
-            <p className="text-xs font-semibold tracking-[0.2em] text-gold">WEB3 CARE TOKEN</p>
-            <h3 className="mt-3 text-xl font-bold">SOLUNA</h3>
-            <p className="mt-3 flex-1 text-ink-soft">経済的に評価されにくいケアの価値を、記録し、循環させることを目指すWeb3のケアトークンです。投資の勧誘ではありません。</p>
-          </article>
-          <article className="relative flex flex-col border border-line bg-paper p-6">
-            <p className="text-xs font-semibold tracking-[0.2em] text-gold">NFT</p>
-            <h3 className="mt-3 text-xl font-bold">NFT・デジタル作品</h3>
-            <p className="mt-3 flex-1 text-ink-soft">作品をNFTとして扱い、3D空間で展示する取り組みです。</p>
             <a
-              href={NFT_SHOWCASE_URL}
+              href={TOUKA_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4 after:absolute after:inset-0"
             >
-              YouTubeで展示を見る<span className="sr-only">（NFT・デジタル作品・新しいタブ）</span>
+              作品ページを開く<span className="sr-only">（冬空の灯・新しいタブ）</span>
             </a>
           </article>
+          <article className="relative flex flex-col border border-line bg-paper p-6">
+            <Image
+              src="/images/hais-card.jpg"
+              alt="HAISの紹介ページにある、顔の解析をイメージした画像"
+              width={848}
+              height={635}
+              sizes="(min-width: 768px) 320px, 100vw"
+              className="mb-5 aspect-[4/3] w-full bg-night object-cover"
+            />
+            <p className="text-xs font-semibold tracking-[0.2em] text-gold">HYPER ASSET INTEGRITY SYSTEM</p>
+            <h3 className="mt-3 text-xl font-bold">HAIS（命の家計簿）</h3>
+            <p className="mt-3 flex-1 text-ink-soft">声などから、見えにくい痛みや負担を記録できるデータにすることを目指す仕組みです。医療上の診断を行うものではありません。</p>
+            <ul className="mt-3">
+              <li>
+                <a
+                  href={HAIS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
+                >
+                  HAISの紹介ページを見る<span className="sr-only">（HAIS（命の家計簿）・新しいタブ）</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={HAIS_VOICE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
+                >
+                  声の解析画面（パスワードが必要です）<span className="sr-only">（HAIS（命の家計簿）・新しいタブ）</span>
+                </a>
+              </li>
+            </ul>
+          </article>
+          <article className="relative flex flex-col border border-line bg-paper p-6">
+            <Image
+              src="/images/soluna.jpg"
+              alt="SOLUNAの紹介ページの画面"
+              width={1200}
+              height={800}
+              sizes="(min-width: 768px) 320px, 100vw"
+              className="mb-5 aspect-[4/3] w-full bg-night object-cover"
+            />
+            <p className="text-xs font-semibold tracking-[0.2em] text-gold">WEB3 CARE TOKEN</p>
+            <h3 className="mt-3 text-xl font-bold">SOLUNA</h3>
+            <p className="mt-3 flex-1 text-ink-soft">経済的に評価されにくいケアの価値を、記録し、循環させることを目指すWeb3のケアトークンです。投資の勧誘ではありません。</p>
+            <ul className="mt-3">
+              <li>
+                <a
+                  href={SOLUNA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
+                >
+                  SOLUNAのページを見る<span className="sr-only">（SOLUNA・新しいタブ）</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SOLUNA_CLAIM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
+                >
+                  ケアトークンのテスター向け受け取りページ<span className="sr-only">（SOLUNA・新しいタブ）</span>
+                </a>
+              </li>
+            </ul>
+          </article>
+          <article className="relative flex flex-col border border-line bg-paper p-6">
+            <Image
+              src="/images/nft-works.jpg"
+              alt="PROJECT: Re-VERSEのNFT作品4点"
+              width={900}
+              height={900}
+              sizes="(min-width: 768px) 320px, 100vw"
+              className="mb-5 aspect-[4/3] w-full bg-night object-contain"
+            />
+            <p className="text-xs font-semibold tracking-[0.2em] text-gold">NFT</p>
+            <h3 className="mt-3 text-xl font-bold">NFT・デジタル作品</h3>
+            <p className="mt-3 flex-1 text-ink-soft">作品をNFTとして扱い、3D空間で展示する取り組みです。</p>
+            <ul className="mt-3">
+              <li>
+                <a
+                  href={NFT_COLLECTION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
+                >
+                  OpenSeaで作品を見る<span className="sr-only">（NFT・デジタル作品・新しいタブ）</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={NFT_GALLERY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
+                >
+                  3Dの展示空間に入る<span className="sr-only">（NFT・デジタル作品・新しいタブ）</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={NFT_SHOWCASE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
+                >
+                  YouTubeで展示を見る<span className="sr-only">（NFT・デジタル作品・新しいタブ）</span>
+                </a>
+              </li>
+            </ul>
+          </article>
         </div>
+        <figure className="mt-6 border border-line bg-paper p-3 md:p-4">
+          <Image
+            src="/images/aila-characters.jpg"
+            alt="A.I.L.A. FIGHTERSに登場するキャラクター12体"
+            width={1600}
+            height={900}
+            sizes="(min-width: 1152px) 1088px, 100vw"
+            className="w-full"
+          />
+          <figcaption className="mt-3 text-sm text-ink-soft">
+            <span className="ph">A.I.L.A. FIGHTERSの</span>
+            <span className="ph">キャラクター。</span>
+            <a
+              href={GAME_DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4"
+            >
+              ブラウザで遊ぶ<span className="sr-only">（A.I.L.A. FIGHTERS・新しいタブ）</span>
+            </a>
+          </figcaption>
+        </figure>
       </Section>
 
       {/* 5. 信頼の根拠 */}
@@ -359,7 +501,7 @@ export default function Home() {
         tone="paper"
         eyebrow="TRUST"
         title="確認できる経歴と公開物"
-        lead="数字や肩書きは、公開されている資料で確認できるものだけを載せています。"
+        lead="数字や肩書きは、公開されている資料か、自社の記録にもとづくものを載せています。"
       >
         <ul className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           <li className="bg-cream p-6">
@@ -404,6 +546,92 @@ export default function Home() {
             <p className="text-3xl font-bold text-gold">2026年11月</p>
             <p className="mt-2 text-sm text-ink-soft">
               「はじめての Claude Code 実演セミナー」（オンライン）で講師を担当
+            </p>
+          </li>
+          <li className="bg-cream p-6">
+            <p className="text-3xl font-bold text-gold">186本</p>
+            <p className="mt-2 text-sm text-ink-soft">
+              Qiitaに公開した記事。2026年12月16日時点（
+              <a
+                href="https://qiita.com/Hideki_Tamae"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-gold underline underline-offset-4"
+              >
+                Qiita<span className="sr-only">（新しいタブ）</span>
+              </a>
+              ）
+            </p>
+          </li>
+          <li className="bg-cream p-6">
+            <p className="text-3xl font-bold text-gold">48本</p>
+            <p className="mt-2 text-sm text-ink-soft">
+              Zennに公開した記事。ほかに本が2冊。2026年12月16日時点（
+              <a
+                href="https://zenn.dev/hideki_tamae"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-gold underline underline-offset-4"
+              >
+                Zenn<span className="sr-only">（新しいタブ）</span>
+              </a>
+              ）
+            </p>
+          </li>
+          <li className="bg-cream p-6">
+            <p className="text-3xl font-bold text-gold">302本</p>
+            <p className="mt-2 text-sm text-ink-soft">
+              noteに公開した記事。2026年12月16日時点（
+              <a
+                href={NOTE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-gold underline underline-offset-4"
+              >
+                note<span className="sr-only">（新しいタブ）</span>
+              </a>
+              ）
+            </p>
+          </li>
+          <li className="bg-cream p-6">
+            <p className="text-2xl font-bold text-gold">高校生に講演</p>
+            <p className="mt-2 text-sm text-ink-soft">
+              <a
+                href={FUKUGYO_SENSEI_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-gold underline underline-offset-4"
+              >
+                復業先生<span className="sr-only">（新しいタブ）</span>
+              </a>
+              で、高校生に向けて講演しています。講演先は<span className="whitespace-nowrap">熊本市立必由館高等学校</span>ほか。
+            </p>
+          </li>
+          <li className="bg-cream p-6 lg:col-span-2">
+            <p className="text-3xl font-bold text-gold">70,768回</p>
+            <p className="mt-2 text-sm text-ink-soft">
+              累計の音楽配信再生数。これまでの配信作品は、世界22の国と地域で再生されました。
+            </p>
+          </li>
+          <li className="bg-cream p-6">
+            <p className="text-2xl font-bold text-gold">審査員特別賞</p>
+            <p className="mt-2 text-sm text-ink-soft">
+              ジャパンソーシャルビジネスサミット<span className="whitespace-nowrap">（第2回）</span>で受賞（
+              <a
+                href={JSBS_AWARD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-gold underline underline-offset-4"
+              >
+                主催者のページ<span className="sr-only">（新しいタブ）</span>
+              </a>
+              ）
+            </p>
+          </li>
+          <li className="bg-cream p-6 sm:col-span-2 lg:col-span-1">
+            <p className="text-2xl font-bold text-gold">メディア掲載</p>
+            <p className="mt-2 text-sm text-ink-soft">
+              NEO HILLS JAPAN
             </p>
           </li>
         </ul>

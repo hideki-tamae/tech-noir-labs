@@ -20,7 +20,7 @@ const values = [
 const timeline = [
   ["2019年12月", "株式会社Limelienを創業。"],
   ["2020年11月", "ソフトバンク ONE SHIP に加盟（株式会社Limelien）。"],
-  ["2026年9月", "ETHGlobal Tokyo 2026 にチームで出場（ReleaseKey）。AmazonのイギリスとアメリカでAlexaを担当したエンジニア、Thomasと共に。"],
+  ["2026年9月", "ETHGlobal Tokyo 2026 にチームで出場（ReleaseKey）。Amazon.comのイギリスとアメリカでAlexaを担当した現役エンジニア、Thomasと共に。"],
   ["2026年11月", "「はじめての Claude Code 実演セミナー」で講師を担当。"],
   ["2026年12月", "株式会社Limelienを退任。Tech Noir Labs として活動。"],
 ];
@@ -30,6 +30,10 @@ const record = [
   ["刊行", "初版『Re-Verse Civilization』は日本・米国・中国・スペインの4か国で刊行。"],
   ["参加", "2026年9月 ETHGlobal Tokyo 2026 にチームで出場（ReleaseKey）。"],
   ["講師", "2026年11月30日「はじめての Claude Code 実演セミナー」（オンライン）。"],
+  ["講演", "復業先生で、高校生に向けて講演。講演先は熊本市立必由館高等学校ほか。"],
+  ["受賞", "第2回ジャパンソーシャルビジネスサミット 審査員特別賞。"],
+  ["掲載", "NEO HILLS JAPAN。"],
+  ["音楽", "配信作品は世界22の国と地域で再生。累計の音楽配信再生数は70,768回。"],
 ];
 
 export default function CompanyPage() {
@@ -57,7 +61,46 @@ export default function CompanyPage() {
           </h2>
           <div className="mt-8 space-y-6 text-ink-soft md:text-lg">
             <p>
-              人は疲れ、迷い、忘れます。善意や気合いだけに頼った仕事は、その揺らぎで止まってしまいます。人の脆さに直面した経験が、私がAIと仕組みづくりに向き合う出発点でした。
+              <span className="ph">約20年、</span>
+              <span className="ph">統合失調症の母を</span>
+              <span className="ph">家族として支えてきました。</span>
+            </p>
+            <p>
+              <span className="ph">父は高校の教師、</span>
+              <span className="ph">祖父は農林水産省の所長という、</span>
+              <span className="ph">恵まれた家に生まれました。</span>
+            </p>
+            <p>
+              <span className="ph">それでも、</span>
+              <span className="ph">助けてと言えず、</span>
+              <span className="ph">支援も届きませんでした。</span>
+              <span className="ph">それほど、</span>
+              <span className="ph">家の中の困りごとは</span>
+              <span className="ph">難しい問題なのだと思います。</span>
+            </p>
+            <p>
+              <span className="ph">その環境で、</span>
+              <span className="ph">小児期の逆境（ACEs）を</span>
+              <span className="ph">8つ経験しました。</span>
+              <span className="ph">国や今の制度の仕組みだけでは</span>
+              <span className="ph">解けない複雑な問題があると、</span>
+              <span className="ph">原体験を通じて知り、</span>
+              <span className="ph">創業を決めました。</span>
+            </p>
+            <p>
+              <span className="ph">ITに加えて、</span>
+              <span className="ph">医療機器、介護、</span>
+              <span className="ph">障害福祉の分野でも、</span>
+              <span className="ph">仕事を通じて通算10年以上、</span>
+              <span className="ph">現場で困っている人たちの</span>
+              <span className="ph">ケアの最前線に</span>
+              <span className="ph">関わってきました。</span>
+            </p>
+            <p>
+              <span className="ph">訪ねた介護施設は100か所以上、</span>
+              <span className="ph">病院は20か所以上。</span>
+              <span className="ph">営業の現場での訪問と面談は、</span>
+              <span className="ph">累計で10,000件を超えました。</span>
             </p>
             <p>
               「人の意思は揺らぐ。しかし、コードは決して裏切らない。」揺らぎを否定するのではなく、揺らいでも続けられるよう、AIに任せる範囲と人が確かめる範囲をはっきり分けて設計します。

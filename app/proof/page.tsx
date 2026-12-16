@@ -6,6 +6,15 @@ import { BrandMark } from "@/components/site/BrandMark";
 import {
   AILA_VIDEO_URL,
   CONSULT_MINUTES,
+  ENGAWA_URL,
+  TOUKA_URL,
+  SOLUNA_URL,
+  SOLUNA_CLAIM_URL,
+  NFT_GALLERY_URL,
+  NFT_COLLECTION_URL,
+  HAIS_VOICE_URL,
+  HAIS_URL,
+  GAME_DEMO_URL,
   NFT_SHOWCASE_URL,
   PLANETARIUM_URL,
 } from "@/lib/site";
@@ -24,7 +33,8 @@ type Item = {
   logo?: "ethglobal" | "zenn" | "line";
   role?: string;
   body: string;
-  link?: { href: string; label: string };
+  image?: { src: string; alt: string; width: number; height: number; note?: string };
+  links?: { href: string; label: string }[];
 };
 
 function Group({
@@ -61,6 +71,19 @@ function Group({
           <ul className="mt-8 grid gap-6 md:grid-cols-2">
             {items.map((it) => (
               <li key={it.name} className="flex flex-col border border-line bg-paper p-7">
+                {it.image && (
+                  <figure className="mb-5">
+                    <Image
+                      src={it.image.src}
+                      alt={it.image.alt}
+                      width={it.image.width}
+                      height={it.image.height}
+                      sizes="(min-width: 768px) 500px, 100vw"
+                      className="w-full"
+                    />
+                    {it.image.note && <figcaption className="mt-2 text-xs text-ink-mute">{it.image.note}</figcaption>}
+                  </figure>
+                )}
                 {(it.logo === "zenn" || it.logo === "line") && <BrandMark brand={it.logo} className="mb-4" />}
                 {it.logo === "ethglobal" && (
                   <Image src="/images/ethglobal.png" alt="ETHGlobal" width={334} height={90} className="mb-4 h-9 w-auto self-start" />
@@ -74,16 +97,22 @@ function Group({
                     {it.role}
                   </p>
                 )}
-                {it.link && (
-                  <a
-                    href={it.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
-                  >
-                    {it.link.label}
-                    <span className="sr-only">（新しいタブ）</span>
-                  </a>
+                {it.links && (
+                  <ul className="mt-3">
+                    {it.links.map((l) => (
+                      <li key={l.href}>
+                        <a
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
+                        >
+                          {l.label}
+                          <span className="sr-only">（{it.name}・新しいタブ）</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </li>
             ))}
@@ -99,22 +128,41 @@ const own: Item[] = [
     name: "HAIS（命の家計簿）",
     meta: "Hyper Asset Integrity System",
     body: "声などから、見えにくい痛みや負担を記録できるデータにすることを目指す仕組みです。医療上の診断を行うものではありません。",
+    image: { src: "/images/hais-dashboard.jpg", alt: "HAISの組織向け画面。検証用のサンプルデータを表示", width: 1200, height: 631, note: "画面の数字は、すべて検証用のサンプルデータです。" },
+    links: [
+      { href: HAIS_URL, label: "HAISの紹介ページを見る" },
+      { href: HAIS_VOICE_URL, label: "声の解析画面（パスワードが必要です）" },
+    ],
   },
   {
     name: "SOLUNA",
     meta: "Web3のケアトークン",
     body: "経済的に評価されにくいケアの価値を、記録し、循環させることを目指しています。投資の勧誘ではありません。",
+    image: { src: "/images/soluna.jpg", alt: "SOLUNAの紹介ページの画面", width: 1200, height: 800 },
+    links: [
+      { href: SOLUNA_URL, label: "SOLUNAのページを見る" },
+      { href: SOLUNA_CLAIM_URL, label: "ケアトークンのテスター向け受け取りページ" },
+    ],
   },
   {
     name: "NFT・デジタル作品",
     meta: "Web3 / NFT",
     body: "作品をNFTとして扱い、3D空間で展示する取り組みです。",
-    link: { href: NFT_SHOWCASE_URL, label: "YouTubeで展示を見る" },
+    image: { src: "/images/nft-works.jpg", alt: "PROJECT: Re-VERSEのNFT作品4点", width: 900, height: 900 },
+    links: [
+      { href: NFT_COLLECTION_URL, label: "OpenSeaで作品を見る" },
+      { href: NFT_GALLERY_URL, label: "3Dの展示空間に入る" },
+      { href: NFT_SHOWCASE_URL, label: "YouTubeで展示を見る" },
+    ],
   },
   {
     name: "冬空の灯",
     meta: "音楽アルバム",
     body: "田前 秀樹の音楽アルバム（Touka no Akari）。",
+    image: { src: "/images/touka-no-akari.jpg", alt: "アルバム『冬空の灯』のジャケット", width: 900, height: 900 },
+    links: [
+      { href: TOUKA_URL, label: "作品ページを見る" },
+    ],
   },
   {
     name: "LINE配信の自動化基盤",
@@ -125,14 +173,20 @@ const own: Item[] = [
   {
     name: "A.I.L.A. FIGHTERS",
     meta: "ブラウザで遊べる3D格闘ゲーム",
-    body: "社会課題の象徴と戦い、倒すのではなく「浄化」する世界観のゲームです。",
-    link: { href: AILA_VIDEO_URL, label: "YouTubeで制作の様子を見る" },
+    body: "社会課題の象徴と向き合い、倒すのではなく解きほぐしていく世界観のゲームです。",
+    image: { src: "/images/aila-characters.jpg", alt: "A.I.L.A. FIGHTERSに登場するキャラクター12体", width: 1600, height: 900 },
+    links: [
+      { href: GAME_DEMO_URL, label: "ブラウザで遊ぶ" },
+      { href: AILA_VIDEO_URL, label: "YouTubeで制作の様子を見る" },
+    ],
   },
   {
     name: "PLANETARIUM",
     meta: "音楽アルバム（生成AIと協働）",
-    body: "生成AIと協働してつくった音楽作品です。",
-    link: { href: PLANETARIUM_URL, label: "作品ページを見る" },
+    body: "生成AIと協働してつくった全14曲の音楽作品です。制作開始から約77時間で全曲の配信用音源がそろい、作品ページは日本語版と英語版を公開しています。",
+    links: [
+      { href: PLANETARIUM_URL, label: "作品ページを見る" },
+    ],
   },
   {
     name: "n8nによる業務自動化ワークフロー",
@@ -141,7 +195,7 @@ const own: Item[] = [
   },
   {
     name: "HubSpot 名刺フォローアップ自動化",
-    meta: "開発中・自社業務で試用",
+    meta: "稼働中・自社業務で使用",
     body: "名刺情報から企業調査・お礼メールの下書き作成・HubSpotへの書き戻しまでを行う仕組み。メールは送信せず、下書きを人が確認してから使う設計です。",
     role: "設計・実装",
   },
@@ -162,13 +216,16 @@ const hack: Item[] = [
     name: "ReleaseKey",
     meta: "ETHGlobal Tokyo 2026（チーム出場）",
     logo: "ethglobal",
-    body: "AIが準備し、公開は人が決める。AIと人の承認設計を形にした提出物です。AmazonのイギリスとアメリカでAlexaを担当したエンジニア、Thomasと共に出場しました。",
+    body: "AIが準備し、公開は人が決める。AIと人の承認設計を形にした提出物です。Amazon.comのイギリスとアメリカでAlexaを担当した現役エンジニア、Thomasと共に出場しました。提出後も改良を続け、契約16件・サーバー92件の自動テストに合格しています（2026年12月16日に確認）。",
   },
   {
     name: "Engawa（縁側）",
     logo: "zenn",
     meta: "Next.js / Cloud Run",
-    body: "支援の「引き継ぎ」を扱うツール。ハッカソンに提出しました。",
+    body: "支援の「引き継ぎ」を扱うツール。第5回 Agentic AI Hackathon with Google Cloud に提出しました。",
+    links: [
+      { href: ENGAWA_URL, label: "Zennで作品ページを見る" },
+    ],
   },
 ];
 

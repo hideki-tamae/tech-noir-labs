@@ -6,11 +6,13 @@ const roles = [
   { role: "受付・ご案内", value: "登録してくれた方へ、次のご案内が順番に届きます。", status: "稼働中" },
   { role: "集客・出版", value: "一つのテーマを、書籍・記事・動画に広げて届けます。", status: "稼働中" },
   { role: "数字の集計", value: "友だち数や訪問数を定期的に集め、次の打ち手の材料にします。", status: "稼働中" },
+  { role: "調査・整理", value: "講演や競合の情報を集め、要点にまとめて判断の材料にします。", status: "稼働中" },
   { role: "見張り番", value: "毎朝、リンク切れや配信の遅れを点検し、異常を知らせます。", status: "稼働中" },
   { role: "公開前の点検", value: "誇大な表現や案内の抜けを、公開する前に洗い出します。", status: "稼働中" },
+  { role: "安全点検", value: "公開の前などに、秘密情報の漏れや設定の穴を調べます。", status: "稼働中" },
   { role: "開発", value: "思いついた構想を、触って確かめられる形にします。", status: "稼働中" },
   { role: "制作", value: "音楽・映像・ゲームを、企画から公開まで形にします。", status: "稼働中" },
-  { role: "営業事務", value: "名刺交換のあとの下調べと、お礼メールの下書きを任せます。", status: "開発中" },
+  { role: "営業事務", value: "名刺交換のあとの下調べと、お礼メールの下書きを任せます。", status: "稼働中" },
 ] as const;
 
 const trials = [
@@ -24,7 +26,7 @@ const trials = [
   {
     label: "ゲームのデモ",
     title: "A.I.L.A. FIGHTERS",
-    body: "社会課題の象徴を「浄化」する格闘ゲームを、ブラウザで体験できます。",
+    body: "社会課題の象徴と向き合う格闘ゲームを、ブラウザで体験できます。",
     href: "https://reverse-demo.pages.dev/",
     cta: "遊んでみる",
   },
@@ -53,16 +55,16 @@ export default function OwnSystems() {
         eyebrow="OUR OWN OPERATIONS"
         title={
           <>
-            <span className="ph">7人分の役割を、</span>
+            <span className="ph">10人分の役割を、</span>
             <span className="ph">一人とAIで。</span>
           </>
         }
         lead="お客様に提案する前に、まず自社の仕事で使っています。任せるところはAIに任せ、送信や公開などの大事な判断は人が確かめます。"
       >
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
           {roles.map((r) => (
             <li key={r.role} className="border border-white/15 bg-night-2 p-6">
-              <p className={`text-xs font-semibold ${r.status === "稼働中" ? "text-gold-bright" : "text-white/70"}`}>
+              <p className={`text-xs font-semibold text-gold-bright`}>
                 {r.status}
               </p>
               <h3 className="mt-3 text-lg font-bold">{r.role}</h3>
@@ -70,7 +72,7 @@ export default function OwnSystems() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-white/70">7人分は、稼働中の役割の数です。作業時間を測った値ではありません。</p>
+        <p className="mt-6 text-sm text-white/70">10人分は、稼働中の役割の数です。作業時間を測った値ではありません。</p>
         <div className="mt-8">
           <p className="mb-4 text-lg font-bold">あなたの会社では、どの役割から任せますか？</p>
           <PageCta href="#contact">任せたい役割を相談する</PageCta>
