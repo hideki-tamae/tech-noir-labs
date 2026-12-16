@@ -40,3 +40,4 @@ export const NFT_COLLECTION_URL =
   "https://opensea.io/ja/ACEs_Ukiyoe_Samurai_Art/holdings?collectionSlugs=project-re-verse&view=grid";
 export const NFT_GALLERY_URL =
   "https://oncyber.io/spaces/0DCUetEBicRPi0fem1WM?coords=-2.07x2.85x5.14x1.58";
+export const ACES_ARTICLE_URL = "https://note.com/clean_minnow118/n/nc9fedcddefa4";

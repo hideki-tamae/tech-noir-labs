@@ -80,8 +80,10 @@ export default function CompanyPage() {
             </p>
             <p>
               <span className="ph">その環境で、</span>
-              <span className="ph">小児期の逆境（ACEs）を</span>
-              <span className="ph">8つ経験しました。</span>
+              <span className="ph">ACEs（逆境的小児期体験）の</span>
+              <span className="ph">10項目のうち、</span>
+              <span className="ph">18歳までに7つ、</span>
+              <span className="ph">30歳までに8つを経験しました。</span>
               <span className="ph">国や今の制度の仕組みだけでは</span>
               <span className="ph">解けない複雑な問題があると、</span>
               <span className="ph">原体験を通じて知り、</span>

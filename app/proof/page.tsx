@@ -7,6 +7,7 @@ import {
   AILA_VIDEO_URL,
   CONSULT_MINUTES,
   ENGAWA_URL,
+  ACES_ARTICLE_URL,
   TOUKA_URL,
   SOLUNA_URL,
   SOLUNA_CLAIM_URL,
@@ -208,6 +209,15 @@ const own: Item[] = [
     name: "『AIエージェント設計論』",
     meta: "書籍（著者）",
     body: "AIエージェントの設計の考え方をまとめた書籍。Amazonで出版し、実践編はZennで公開しています。",
+  },
+  {
+    name: "ACEs×ヤングケアラーの記事",
+    meta: "当事者として執筆",
+    body: "「ACEs ヤングケアラー」のGoogle検索で、検索結果の先頭に表示されています（AIによる概要を除く。2026年12月16日時点）。",
+    image: { src: "/images/aces-search.jpg", alt: "「ACEs ヤングケアラー」の検索結果。AIによる概要の下の先頭に、田前秀樹のnote記事が表示されている", width: 1000, height: 1154, note: "2026年12月16日の検索画面。順位は、時期や環境で変わります。" },
+    links: [
+      { href: ACES_ARTICLE_URL, label: "記事を読む" },
+    ],
   },
 ];
 

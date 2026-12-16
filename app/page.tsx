@@ -10,6 +10,7 @@ import {
   AILA_VIDEO_URL,
   AMAZON_AUTHOR_URL,
   ENGAWA_URL,
+  ACES_ARTICLE_URL,
   TOUKA_URL,
   SOLUNA_URL,
   SOLUNA_CLAIM_URL,
@@ -632,6 +633,26 @@ export default function Home() {
             <p className="text-2xl font-bold text-gold">メディア掲載</p>
             <p className="mt-2 text-sm text-ink-soft">
               NEO HILLS JAPAN
+            </p>
+          </li>
+          <li className="bg-cream p-6 sm:col-span-2 lg:col-span-4">
+            <p className="text-2xl font-bold text-gold">検索1位</p>
+            <p className="mt-2 text-sm text-ink-soft">
+              <span className="ph">「ACEs ヤングケアラー」のGoogle検索で、</span>
+              <span className="ph">当事者として書いたnote記事が、</span>
+              <span className="ph">検索結果の先頭に表示されています</span>
+              <span className="ph">（AIによる概要を除く。2026年12月16日時点）。</span>
+              <a
+                href={ACES_ARTICLE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4"
+              >
+                記事を読む<span className="sr-only">（新しいタブ）</span>
+              </a>
+              <Link href="/proof#own" className="ml-4 inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4">
+                検索画面を見る
+              </Link>
             </p>
           </li>
         </ul>
