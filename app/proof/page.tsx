@@ -191,15 +191,7 @@ const own: Item[] = [
     name: "PLANETARIUM",
     meta: "音楽アルバム（生成AIと協働）",
     body: "生成AIと協働してつくった全14曲の音楽作品です。制作開始から約\u206077時間で全曲の配信用音源がそろい、作品ページは日本語版と英語版を公開しています。",
-    image: {
-      src: "/images/planetarium-dome.webp",
-      alt: "PLANETARIUMのイメージ。ドームの星空を指さす子どもと、手をつないで立つ大人",
-      width: 2752,
-      height: 1536,
-      href: PLANETARIUM_URL,
-      // 冬空の灯の正方形ジャケットと高さをそろえ、親子が入る位置で切り出して表示する
-      className: "aspect-square object-cover object-[90%_center]",
-    },
+    image: { src: "/images/planetarium-square.jpg", alt: "PLANETARIUMのイメージ。星を指さす子どもと、その背を支える大人", width: 900, height: 900 },
     links: [
       { href: PLANETARIUM_URL, label: "作品ページを見る" },
     ],
