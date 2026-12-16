@@ -5,6 +5,8 @@ import Section from "@/components/site/Section";
 import TechStack from "@/components/site/TechStack";
 import { BookingCta, PageCta } from "@/components/site/Cta";
 import { BrandMark } from "@/components/site/BrandMark";
+import HeroVideo from "@/components/site/HeroVideo";
+import Icon from "@/components/site/Icon";
 import OwnSystems from "@/components/site/OwnSystems";
 import {
   AILA_VIDEO_URL,
@@ -31,40 +33,69 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/* お悩み → こう解決します → 実例 の順で見せる。効果の約束はせず、実際に行うことだけを書く。 */
 const pains = [
   {
-    pain: "同じ説明を、AIに何度もしている",
-    fix: "前提・用語・承認の流れを整理し、AIが引き継げる形にします。",
-  },
-  {
-    pain: "どこまで任せてよいか、決めきれない",
-    fix: "仕事を「任せる」「確かめる」「人が決める」に分けて設計します。",
+    pain: "何からAIに任せればいいか分からない",
+    img: "pain-decide",
+    alt: "資料を前に口元に手を当てて考える人のイメージ",
+    situations: ["同じ説明を、AIに何度もしている。", "どこまで任せてよいか、決めきれない。"],
+    fix: "仕事を「任せる」「確かめる」「人が決める」に分け、最初に試す業務を決めます。",
+    support: ["業務の整理", "AIエージェントの設計"],
+    proof: { label: "実例：自社の10の役割を見る", href: "#team" },
+    action: { label: "無料で診断する", href: "https://tnl-ai-delegation.vercel.app", external: true },
   },
   {
     pain: "試作はできたが、現場で続かない",
-    fix: "運用中の確認手順と、改善の回し方まで含めて実装します。",
+    img: "pain-continue",
+    alt: "付箋の並ぶボードを見つめる人のイメージ",
+    situations: ["動くものはあるのに、使われなくなった。", "直せる人がいなくて、止まっている。"],
+    fix: "人が確かめる手順と、改善の回し方まで含めて実装します。",
+    support: ["実装・テスト", "公開後の保守"],
+    proof: { label: "実例：つくって公開したものを見る", href: "/proof" },
+    action: { label: "相談する", href: "#contact", external: false },
+  },
+  {
+    pain: "サイトやツールの安全が心配",
+    img: "pain-repeat",
+    alt: "夜のオフィスで書類を手に考え込む人のイメージ",
+    situations: ["パスワードや鍵が、どこかに残っていないか不安。", "公開の直前に問題が見つかり、予定がずれる。"],
+    fix: "秘密情報の混入、公開設定の穴、使っている部品の既知の弱点を調べ、直す順番をお示しします。",
+    support: ["公開前の安全点検", "公開後の保守"],
+    proof: { label: "実例：自社の安全点検を見る", href: "#team" },
+    action: { label: "相談する", href: "#contact", external: false },
+    note: "調べるだけの点検です。攻撃を伴う診断や、認証の取得支援は含みません。",
   },
   {
     pain: "引き継ぎや情報整理が、人に偏っている",
+    img: "pain-handover",
+    alt: "机に付箋を並べて整理する人のイメージ",
+    situations: ["名刺交換やお問い合わせの後の対応が、後回しになる。", "担当者がいないと、経緯が分からない。"],
     fix: "記録・共有・引き継ぎを、仕組みの側に移します。",
+    support: ["業務自動化", "顧客対応の仕組み"],
+    proof: { label: "実例：HubSpot・LINEの自動化を見る", href: "/proof#own" },
+    action: { label: "相談する", href: "#contact", external: false },
   },
 ];
 
 const values = [
   {
     no: "VALUE 01",
+    icon: "pen" as const,
     title: "定義して、任せる。",
     body: "目的・材料・完了条件を言葉にしてから、AIに渡します。",
     proof: "相談の最初に、この3つを一緒に書き出します。",
   },
   {
     no: "VALUE 02",
+    icon: "check" as const,
     title: "確かめて、責任を持つ。",
     body: "事実と推測を分けて読み、大事な操作は人が承認します。",
     proof: "ReleaseKeyは「AIが準備し、公開は人が決める」設計です。",
   },
   {
     no: "VALUE 03",
+    icon: "team" as const,
     title: "信頼を、成果につなげる。",
     body: "誇張せず、できたこと・できないことを正直に伝えます。",
     proof: "実績ページでは、顧客事例・自社制作・ハッカソン提出物・構想を分けて載せています。",
@@ -72,11 +103,11 @@ const values = [
 ];
 
 const steps = [
-  { t: "相談", d: `${CONSULT_MINUTES}分の対話で、困りごとと目的を聞きます。` },
-  { t: "課題整理", d: "任せる仕事・確かめる仕事・人が決める仕事に分けます。" },
-  { t: "設計・試作", d: "小さく動くものを作り、実際の業務で試せる形にします。" },
-  { t: "実装・確認", d: "つくった結果を、人が確かめられる手順とあわせて仕上げます。" },
-  { t: "運用・改善", d: "使い続けた結果を見て、直すところを直します。" },
+  { icon: "chat" as const, t: "相談", d: `${CONSULT_MINUTES}分の対話で、困りごとと目的を聞きます。` },
+  { icon: "search" as const, t: "課題整理", d: "任せる仕事・確かめる仕事・人が決める仕事に分けます。" },
+  { icon: "pen" as const, t: "設計・試作", d: "小さく動くものを作り、実際の業務で試せる形にします。" },
+  { icon: "check" as const, t: "実装・確認", d: "つくった結果を、人が確かめられる手順とあわせて仕上げます。" },
+  { icon: "refresh" as const, t: "運用・改善", d: "使い続けた結果を見て、直すところを直します。" },
 ];
 
 export default function Home() {
@@ -84,19 +115,8 @@ export default function Home() {
     <>
       {/* 1. HERO */}
       <section className="on-dark relative isolate overflow-hidden bg-night text-white">
-        <Image
-          src="/images/hero-still.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover opacity-40"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-b from-night/80 via-night/70 to-night"
-        />
-        <div className="mx-auto max-w-6xl px-5 pb-16 pt-16 md:px-8 md:pb-24 md:pt-28">
+        <HeroVideo />
+        <div className="mx-auto max-w-6xl px-5 pb-16 pt-20 md:px-8 md:pb-24 md:pt-28">
           <p className="text-xs font-semibold tracking-[0.3em] text-gold-bright md:text-sm">
             TECH NOIR LABS ｜ AI AGENT ARCHITECTURE
           </p>
@@ -143,6 +163,7 @@ export default function Home() {
               </dd>
             </div>
           </dl>
+          <p className="mt-4 text-xs text-white/60">背景の映像は、生成した画像によるイメージです。</p>
         </div>
       </section>
 
@@ -152,23 +173,60 @@ export default function Home() {
         eyebrow="PROBLEM & APPROACH"
         title={
           <>
-            <span className="ph">AIを使ってみたのに、</span>
-            <span className="ph">仕事が楽にならない理由。</span>
+            <span className="ph">こんな状況では</span>
+            <span className="ph">ありませんか？</span>
           </>
         }
-        lead="道具が速くなるほど、任せ方と確かめ方の設計が成果を分けます。よくある4つのつまずきと、Tech Noir Labs のアプローチです。"
+        lead="お悩み、解決のしかた、実例の順にまとめました。近いものから読んでください。"
       >
-        <ul className="grid gap-6 md:grid-cols-2">
-          {pains.map((p) => (
-            <li key={p.pain} className="border border-line bg-paper p-7">
-              <h3 className="text-lg font-bold md:text-xl">{p.pain}</h3>
-              <p className="mt-4 border-t border-line pt-4 text-ink-soft">
-                <span className="mr-2 text-sm font-semibold text-gold">→ 進め方</span>
-                {p.fix}
-              </p>
+        <ol className="grid gap-6 md:grid-cols-2">
+          {pains.map((p, i) => (
+            <li key={p.pain} className="flex flex-col border border-line bg-paper">
+              <div className="relative aspect-[16/8] w-full bg-night">
+                <Image
+                  src={`/images/${p.img}.jpg`}
+                  alt={p.alt}
+                  fill
+                  sizes="(min-width: 768px) 560px, 100vw"
+                  className="object-cover object-[50%_30%]"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-6 md:p-7">
+                <p className="text-sm font-semibold text-gold">お悩み {i + 1}</p>
+                <h3 className="mt-2 text-lg font-bold md:text-xl">{p.pain}</h3>
+                <ul className="mt-4 space-y-1 text-sm text-ink-soft">
+                  {p.situations.map((s) => (
+                    <li key={s} className="hang">・{s}</li>
+                  ))}
+                </ul>
+                <div className="mt-5 border-t border-line pt-4">
+                  <p className="text-sm font-semibold text-gold">→ こう解決します</p>
+                  <p className="mt-2 font-semibold">{p.fix}</p>
+                  {p.note && <p className="mt-2 text-xs text-ink-mute">{p.note}</p>}
+                </div>
+                <ul className="mt-4 flex flex-wrap gap-2 text-xs" aria-label="関係する支援">
+                  {p.support.map((s) => (
+                    <li key={s} className="border border-line bg-cream px-2 py-1">{s}</li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-1 pt-5 text-sm font-semibold text-gold">
+                  <a
+                    href={p.action.href}
+                    {...(p.action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="inline-flex min-h-11 items-center border border-gold px-4 hover:bg-gold hover:text-white"
+                  >
+                    {p.action.label}
+                    <span className="sr-only">（{p.pain}{p.action.external ? "・新しいタブ" : ""}）</span>
+                  </a>
+                  <Link href={p.proof.href} className="inline-flex min-h-11 items-center underline underline-offset-4">
+                    {p.proof.label}
+                  </Link>
+                </div>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
+        <p className="mt-4 text-xs text-ink-mute">写真はイメージです（生成画像）。</p>
       </Section>
 
       {/* 3. 中核サービス */}
@@ -181,6 +239,14 @@ export default function Home() {
       >
         <div className="grid gap-8 lg:grid-cols-2">
           <article className="border border-ink bg-cream p-8 md:p-10">
+            <Image
+              src="/images/sol-agent.jpg"
+              alt="3人で1台のパソコンを囲んで話し合うイメージ"
+              width={900}
+              height={540}
+              sizes="(min-width: 1024px) 480px, 100vw"
+              className="mb-6 aspect-[5/3] w-full bg-night object-cover"
+            />
             <p className="text-xs font-semibold tracking-[0.25em] text-gold">CORE 01</p>
             <h3 className="mt-3 text-xl font-bold md:text-2xl">
               AIエージェント・業務自動化の設計と実装
@@ -193,6 +259,14 @@ export default function Home() {
             </ul>
           </article>
           <article className="border border-ink bg-cream p-8 md:p-10">
+            <Image
+              src="/images/sol-web.jpg"
+              alt="ノートを取りながらパソコンに向かう人のイメージ"
+              width={900}
+              height={540}
+              sizes="(min-width: 1024px) 480px, 100vw"
+              className="mb-6 aspect-[5/3] w-full bg-night object-cover"
+            />
             <p className="text-xs font-semibold tracking-[0.25em] text-gold">CORE 02</p>
             <h3 className="mt-3 text-xl font-bold md:text-2xl">
               Webサービス・プロダクト開発
@@ -202,7 +276,8 @@ export default function Home() {
               <li className="hang">・Webサイト、LP、予約・問い合わせ導線の実装</li>
               <li className="hang">・既存の仕組みとAIをつなぐ連携開発</li>
               <li>・NFTなどWeb3の実装</li>
-              <li className="hang">・公開後の運用と改善</li>
+              <li className="hang">・公開後の保守と改善</li>
+              <li className="hang">・公開前の安全点検（秘密情報・設定・部品の弱点）</li>
             </ul>
           </article>
         </div>
@@ -210,11 +285,10 @@ export default function Home() {
           <span className="font-semibold text-ink">そのほか：</span>
           企業向けのAI導入・開発相談、Kindle出版の伴走、執筆、講演、ワークショップも受け付けています。
         </p>
+        <p className="mt-2 text-xs text-ink-mute">写真はイメージです（生成画像）。</p>
       </Section>
 
       {/* 4. 実装と成果 */}
-      <OwnSystems />
-
       <Section
         id="work"
         eyebrow="WORK"
@@ -223,6 +297,14 @@ export default function Home() {
       >
         <div className="grid gap-6 md:grid-cols-3">
           <article className="flex flex-col border border-line bg-paper p-7">
+            <Image
+              src="/images/work-releasekey.jpg"
+              alt="ReleaseKeyの画面"
+              width={640}
+              height={400}
+              sizes="(min-width: 768px) 340px, 100vw"
+              className="mb-5 aspect-[16/10] w-full border border-line bg-night object-cover"
+            />
             <p className="inline-block self-start border border-gold px-2 py-0.5 text-xs font-semibold text-gold">
               ハッカソン提出物
             </p>
@@ -235,6 +317,14 @@ export default function Home() {
             </p>
           </article>
           <article className="flex flex-col border border-line bg-paper p-7">
+            <Image
+              src="/images/work-engawa.jpg"
+              alt="ZennのEngawa作品ページの画面"
+              width={640}
+              height={400}
+              sizes="(min-width: 768px) 340px, 100vw"
+              className="mb-5 aspect-[16/10] w-full border border-line bg-night object-cover"
+            />
             <p className="inline-block self-start border border-gold px-2 py-0.5 text-xs font-semibold text-gold">
               ハッカソン提出物
             </p>
@@ -254,6 +344,14 @@ export default function Home() {
             </a>
           </article>
           <article className="flex flex-col border border-line bg-paper p-7">
+            <Image
+              src="/images/tool-line.jpg"
+              alt="LINE登録特典の案内ページの画面"
+              width={640}
+              height={400}
+              sizes="(min-width: 768px) 340px, 100vw"
+              className="mb-5 aspect-[16/10] w-full border border-line bg-night object-cover"
+            />
             <p className="inline-block self-start border border-gold px-2 py-0.5 text-xs font-semibold text-gold">
               自社プロダクト・公開プロジェクト
             </p>
@@ -274,6 +372,8 @@ export default function Home() {
           </PageCta>
         </div>
       </Section>
+
+      <OwnSystems />
 
       {/* 技術スタック */}
       <Section
@@ -506,18 +606,22 @@ export default function Home() {
       >
         <ul className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           <li className="bg-cream p-6">
+            <Icon name="code" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-3xl font-bold text-gold">13年</p>
             <p className="mt-2 text-sm text-ink-soft">Web開発・制作の経験</p>
           </li>
           <li className="bg-cream p-6 lg:col-span-2">
+            <Icon name="calendar" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-3xl font-bold text-gold">2019年12月</p>
             <p className="mt-2 text-sm text-ink-soft">株式会社Limelienを創業（2026年12月に退任）。現在は Tech Noir Labs として活動</p>
           </li>
           <li className="bg-cream p-6">
+            <Icon name="team" className="mb-3 h-7 w-7 text-gold" />
             <Image src="/images/oneship.png" alt="ソフトバンク ONE SHIP ビジネスパートナー" width={900} height={469} className="h-14 w-auto" />
             <p className="mt-3 text-sm text-ink-soft">株式会社Limelienとして、2020年11月にソフトバンク ONE SHIP に加盟</p>
           </li>
           <li className="bg-cream p-6">
+            <Icon name="book" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-3xl font-bold text-gold">9冊</p>
             <p className="mt-2 text-sm text-ink-soft">
               書籍を出版。『AIエージェント設計論』ほか（
@@ -533,23 +637,27 @@ export default function Home() {
             </p>
           </li>
           <li className="bg-cream p-6">
+            <Icon name="globe" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-3xl font-bold text-gold">4か国</p>
             <p className="mt-2 text-sm text-ink-soft">
               初版『Re-Verse Civilization』の刊行国：日本・米国・中国・スペイン
             </p>
           </li>
           <li className="bg-cream p-6">
+            <Icon name="team" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-3xl font-bold text-gold">2026年9月</p>
             <p className="mt-2 text-sm text-ink-soft">ETHGlobal Tokyo 2026 にチームで出場</p>
             <Image src="/images/ethglobal.png" alt="ETHGlobal" width={334} height={90} className="mt-3 h-7 w-auto" />
           </li>
           <li className="bg-cream p-6">
+            <Icon name="mic" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-3xl font-bold text-gold">2026年11月</p>
             <p className="mt-2 text-sm text-ink-soft">
               「はじめての Claude Code 実演セミナー」（オンライン）で講師を担当
             </p>
           </li>
           <li className="bg-cream p-6">
+            <Icon name="pen" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-3xl font-bold text-gold">186本</p>
             <p className="mt-2 text-sm text-ink-soft">
               Qiitaに公開した記事。2026年12月16日時点（
@@ -565,6 +673,7 @@ export default function Home() {
             </p>
           </li>
           <li className="bg-cream p-6">
+            <Icon name="pen" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-3xl font-bold text-gold">48本</p>
             <p className="mt-2 text-sm text-ink-soft">
               Zennに公開した記事。ほかに本が2冊。2026年12月16日時点（
@@ -580,6 +689,7 @@ export default function Home() {
             </p>
           </li>
           <li className="bg-cream p-6">
+            <Icon name="pen" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-3xl font-bold text-gold">302本</p>
             <p className="mt-2 text-sm text-ink-soft">
               noteに公開した記事。2026年12月16日時点（
@@ -595,6 +705,7 @@ export default function Home() {
             </p>
           </li>
           <li className="bg-cream p-6">
+            <Icon name="mic" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-2xl font-bold text-gold">高校生に講演</p>
             <p className="mt-2 text-sm text-ink-soft">
               <a
@@ -609,12 +720,14 @@ export default function Home() {
             </p>
           </li>
           <li className="bg-cream p-6 lg:col-span-2">
+            <Icon name="music" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-3xl font-bold text-gold">70,768回</p>
             <p className="mt-2 text-sm text-ink-soft">
               累計の音楽配信再生数。これまでの配信作品は、世界22の国と地域で再生されました。
             </p>
           </li>
           <li className="bg-cream p-6">
+            <Icon name="award" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-2xl font-bold text-gold">審査員特別賞</p>
             <p className="mt-2 text-sm text-ink-soft">
               ジャパンソーシャルビジネスサミット<span className="whitespace-nowrap">（第2回）</span>で受賞（
@@ -630,13 +743,15 @@ export default function Home() {
             </p>
           </li>
           <li className="bg-cream p-6 sm:col-span-2 lg:col-span-1">
+            <Icon name="news" className="mb-3 h-7 w-7 text-gold" />
             <p className="text-2xl font-bold text-gold">メディア掲載</p>
             <p className="mt-2 text-sm text-ink-soft">
               NEO HILLS JAPAN
             </p>
           </li>
           <li className="bg-cream p-6 sm:col-span-2 lg:col-span-4">
-            <p className="text-2xl font-bold text-gold">検索1位</p>
+            <Icon name="search" className="mb-3 h-7 w-7 text-gold" />
+            <p className="text-2xl font-bold text-gold">検索SEO1位</p>
             <p className="mt-2 text-sm text-ink-soft">
               <span className="ph">「ACEs ヤングケアラー」のGoogle検索で、</span>
               <span className="ph">当事者として書いたnote記事が、</span>
@@ -702,6 +817,7 @@ export default function Home() {
         <ol className="grid gap-6 md:grid-cols-3">
           {values.map((v) => (
             <li key={v.no} className="border border-white/20 bg-night-2 p-7">
+              <Icon name={v.icon} className="mb-3 h-8 w-8 text-gold-bright" />
               <p className="text-xs font-semibold tracking-[0.25em] text-gold-bright">
                 {v.no}
               </p>
@@ -722,15 +838,25 @@ export default function Home() {
         title="支援の進め方"
         lead="どの段階でも、任せる前に定義し、任せた後に確かめます。"
       >
+        <Image
+              src="/images/consult.jpg"
+              alt="向かい合って話を聞き、ノートを取る打ち合わせのイメージ"
+              width={1200}
+              height={500}
+              sizes="(min-width: 1152px) 1088px, 100vw"
+              className="mb-8 aspect-[16/9] w-full bg-night object-cover md:aspect-[12/5]"
+            />
         <ol className="grid gap-4 md:grid-cols-5">
           {steps.map((s, i) => (
             <li key={s.t} className="border border-line bg-paper p-6">
+              <Icon name={s.icon} className="mb-3 h-8 w-8 text-gold" />
               <p className="text-sm font-semibold text-gold">STEP {i + 1}</p>
               <h3 className="mt-2 text-lg font-bold">{s.t}</h3>
               <p className="mt-3 text-sm text-ink-soft">{s.d}</p>
             </li>
           ))}
         </ol>
+        <p className="mt-4 text-xs text-ink-mute">写真はイメージです（生成画像）。</p>
       </Section>
 
       {/* 9. 最後の相談CTA */}
@@ -738,7 +864,8 @@ export default function Home() {
         id="contact"
         className="on-dark bg-night px-5 py-20 text-white md:px-8 md:py-28"
       >
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1fr_380px]">
+          <div>
           <p className="text-xs font-semibold tracking-[0.3em] text-gold-bright">CONTACT</p>
           <h2 className="mt-4 text-2xl font-bold md:text-4xl">
             <span className="ph">まずは{CONSULT_MINUTES}分、</span>
@@ -774,6 +901,18 @@ export default function Home() {
               </a>
             </p>
           </div>
+          </div>
+          <figure className="lg:sticky lg:top-24">
+            <Image
+              src="/images/contact.jpg"
+              alt="タブレットを手に、相談を迎える人のイメージ"
+              width={900}
+              height={672}
+              sizes="(min-width: 1024px) 380px, 100vw"
+              className="w-full"
+            />
+            <figcaption className="mt-2 text-xs text-white/60">写真はイメージです（生成画像）。</figcaption>
+          </figure>
         </div>
       </section>
     </>
