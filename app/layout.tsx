@@ -1,64 +1,86 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import { GITHUB_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const description =
+  "AIエージェントと業務自動化の設計・実装、Webサービス開発。AIに任せる仕事を見極め、人が確かめながら使い続けられる仕組みをつくります。";
 
 export const metadata: Metadata = {
-  title: "Tech Noir Labs｜AIエージェント設計・実装",
-  description: "AIエージェントと最新のWebアーキテクチャで、業務の非効率を減らし、成果につなげる仕組みを設計・実装します。",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Tech Noir Labs｜AIエージェントを、現場で使える仕組みに。",
+    template: "%s｜Tech Noir Labs",
+  },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    title: "Tech Noir Labs｜AIエージェントを、現場で使える仕組みに。",
+    description,
+  },
+  twitter: { card: "summary", title: "Tech Noir Labs", description },
 };
 
-const personJsonLd = {
+export const viewport: Viewport = {
+  themeColor: "#14110c",
+  width: "device-width",
+  initialScale: 1,
+};
+
+const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "田前秀樹",
-  alternateName: "Hideki Tamae",
-  jobTitle: "Civilizational OS Designer / AI Architect",
-  worksFor: {
-    "@type": "Organization",
-    name: "Tech Noir Labs",
-  },
-  url: "https://tech-noir-labs.vercel.app",
-  sameAs: [
-    "https://github.com/hideki-tamae",
-  ],
-  knowsAbout: [
-    "AI Agents",
-    "Harness/Loop Engineering",
-    "Care Capitalism",
-    "Web3",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#org`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/noirlogo.png`,
+      founder: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "田前 秀樹",
+      alternateName: "Hideki Tamae",
+      jobTitle: "AIエンジニア",
+      worksFor: { "@id": `${SITE_URL}/#org` },
+      sameAs: [GITHUB_URL],
+    },
   ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <head>
+    <html lang="ja" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold-bright focus:px-4 focus:py-2 focus:text-night"
+        >
+          本文へ移動
+        </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+        <SiteHeader />
+        <main id="main" className="flex-1 pt-16 md:pt-20">
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }
-

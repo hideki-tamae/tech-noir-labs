@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #faf7f0;
+  --paper: #ffffff;
+  --ink: #16130e;
+  --ink-soft: #4a453b;
+  --ink-mute: #6b6558;
+  --line: #e6dfcf;
+  --gold: #7a5c14; /* 淡色背景上の文字・線（AA 5.8:1） */
+  --gold-bright: #d9b64a; /* 濃色背景上の強調（9.6:1） */
+  --night: #14110c;
+  --night-2: #1d1913;
+  --cyan: #5ff3e6; /* ロゴ由来のアクセント。濃色背景のみで使用 */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-cyan-logo: var(--cyan);
+  --font-sans: var(--font-geist-sans), "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  /* 日本語の改行: 文節単位で折り返し、1文字だけ落ちる行を避ける */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+@supports (word-break: auto-phrase) {
+  body {
+    word-break: auto-phrase;
+  }
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  line-height: 1.45;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+/* 意味のまとまりを途中で割らない */
+.ph {
+  display: inline-block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--gold-bright);
+}
+
+::selection {
+  background: var(--gold-bright);
+  color: var(--night);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 「・」始まりの箇条書き：折り返した行を本文頭にそろえる */
+.hang {
+  padding-left: 1em;
+  text-indent: -1em;
 }
