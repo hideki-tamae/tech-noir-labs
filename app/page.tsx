@@ -381,7 +381,7 @@ export default function Home() {
             <h3 className="mt-4 text-xl font-bold">Engawa（縁側）</h3>
             <p className="mt-2 text-sm text-ink-mute">Next.js / Cloud Run</p>
             <p className="mt-4 flex-1 text-ink-soft">
-              支援の「引き継ぎ」を扱うツール。ハッカソンに提出しました。窓口ごとに何度も同じ説明をする手間を省き、行政、病院、支援者、お客様の問題解決を速くすることを目指しています。
+              支援の「引き継ぎ」を扱うツール。第5回 Agentic AI Hackathon with Google Cloud に提出しました。窓口ごとに何度も同じ説明をする手間を省き、行政、病院、支援者、お客様の問題解決を速くすることを目指しています。
             </p>
             <a
               href={ENGAWA_URL}
