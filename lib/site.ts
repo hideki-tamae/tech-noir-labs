@@ -20,7 +20,6 @@ export const NAV = [
 
 export const AILA_VIDEO_URL = "https://youtu.be/lzjv7BSu9k4";
 export const PLANETARIUM_URL = "https://hideki-tamae.technoir-labs.net/planetarium/";
-export const NFT_SHOWCASE_URL = "https://youtu.be/tp2c6_kDuc4";
 
 export const ENGAWA_URL =
   "https://zenn.dev/hackathons/google-cloud-japan-ai-hackathon-vol5/projects/d49463dca66090";
@@ -41,3 +40,4 @@ export const NFT_COLLECTION_URL =
 export const NFT_GALLERY_URL =
   "https://oncyber.io/spaces/0DCUetEBicRPi0fem1WM?coords=-2.07x2.85x5.14x1.58";
 export const ACES_ARTICLE_URL = "https://note.com/clean_minnow118/n/nc9fedcddefa4";
+export const OMORI_URL = "https://omori-hensachi.vercel.app";

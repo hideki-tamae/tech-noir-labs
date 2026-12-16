@@ -30,7 +30,7 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="メインメニュー" className="hidden md:block">
+        <nav aria-label="メインメニュー" className="hidden lg:block">
           <ul className="flex items-center gap-8 text-sm">
             {NAV.map((item) => (
               <li key={item.href}>
@@ -49,7 +49,7 @@ export default function SiteHeader() {
           href={BOOKING_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden min-h-11 items-center bg-gold-bright px-5 text-sm font-semibold text-night transition-colors hover:bg-white md:inline-flex"
+          className="hidden min-h-11 items-center bg-gold-bright px-5 text-sm font-semibold text-night transition-colors hover:bg-white lg:inline-flex"
         >
           無料で相談する
           <span className="sr-only">（新しいタブで予約ページを開きます）</span>
@@ -57,7 +57,7 @@ export default function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center whitespace-nowrap border border-white/40 px-3 text-sm md:hidden"
+          className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center whitespace-nowrap border border-white/40 px-3 text-sm lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -70,7 +70,7 @@ export default function SiteHeader() {
         <nav
           id="mobile-menu"
           aria-label="モバイルメニュー"
-          className="border-t border-white/10 bg-night md:hidden"
+          className="border-t border-white/10 bg-night lg:hidden"
         >
           <ul className="mx-auto max-w-6xl px-5 py-2">
             {NAV.map((item) => (

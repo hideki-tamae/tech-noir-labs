@@ -45,8 +45,8 @@ const trials = [
   {
     label: "セルフチェック",
     title: "心の重り偏差値マップ",
-    img: "tool-omori",
-    body: "抱えている重さを、地図のように眺めるためのツールです。医療上の診断ではありません。",
+    img: "omori-app-v1",
+    body: "抱えている重さを、地図のように眺めるためのWebアプリです。医療上の診断ではありません。",
     href: "https://omori-hensachi.vercel.app",
     cta: "試してみる",
   },
@@ -67,14 +67,40 @@ export default function OwnSystems() {
         }
         lead="お客様に提案する前に、まず自社の仕事で使っています。任せるところはAIに任せ、送信や公開などの大事な判断は人が確かめます。"
       >
-        <Image
-              src="/images/team-check.jpg"
-              alt="窓辺で書類に目を通して確かめる人のイメージ"
-              width={1200}
-              height={500}
-              sizes="(min-width: 1152px) 1088px, 100vw"
-              className="mb-8 aspect-[16/9] w-full bg-night object-cover md:aspect-[12/5]"
+        {/* 人は一人、AIの役割は10。言葉と同じ数を図で示す。 */}
+        <div className="mb-8 flex flex-col items-center gap-6 border border-white/15 bg-night-2 p-6 md:flex-row md:justify-center md:gap-10 md:p-8">
+          <figure className="text-center">
+            <Image
+              src="/images/founder.jpg"
+              alt="Tech Noir Labs 代表 田前秀樹"
+              width={445}
+              height={449}
+              sizes="128px"
+              className="mx-auto h-32 w-32 rounded-full border-2 border-gold-bright object-cover object-top"
             />
+            <figcaption className="mt-3 text-sm font-semibold">
+              <span className="ph">人は一人。</span>
+              <span className="ph">決めて、確かめる。</span>
+            </figcaption>
+          </figure>
+          <p aria-hidden="true" className="text-3xl font-bold text-gold-bright">＋</p>
+          <figure className="text-center">
+            <div className="grid grid-cols-5 gap-3" aria-hidden="true">
+              {roles.map((r) => (
+                <span
+                  key={r.role}
+                  className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-bright/60 text-gold-bright md:h-14 md:w-14"
+                >
+                  <Icon name={r.icon} className="h-6 w-6" />
+                </span>
+              ))}
+            </div>
+            <figcaption className="mt-3 text-sm font-semibold">
+              <span className="ph">AIの役割は10。</span>
+              <span className="ph">手を動かし続ける。</span>
+            </figcaption>
+          </figure>
+        </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
           {roles.map((r) => (
             <li key={r.role} className="border border-white/15 bg-night-2 p-6">
@@ -87,7 +113,7 @@ export default function OwnSystems() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-white/70">10人分は、稼働中の役割の数です。作業時間を測った値ではありません。写真はイメージです（生成画像）。</p>
+        <p className="mt-6 text-sm text-white/70">10人分は、稼働中の役割の数です。作業時間を測った値ではありません。</p>
         <div className="mt-8">
           <p className="mb-4 text-lg font-bold">あなたの会社では、どの役割から任せますか？</p>
           <PageCta href="#contact">任せたい役割を相談する</PageCta>

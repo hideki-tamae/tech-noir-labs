@@ -4,9 +4,14 @@ import type { Metadata } from "next";
 import Section from "@/components/site/Section";
 import TechStack from "@/components/site/TechStack";
 import { BookingCta, PageCta } from "@/components/site/Cta";
+import FlowFigure from "@/components/site/FlowFigure";
+import { LINE_FLOW, LINE_SUPPORT } from "@/lib/flows";
 import { BrandMark } from "@/components/site/BrandMark";
 import HeroVideo from "@/components/site/HeroVideo";
+import Flags from "@/components/site/Flags";
 import Icon from "@/components/site/Icon";
+import MusicStores from "@/components/site/MusicStores";
+import SocialSymbols from "@/components/site/SocialSymbols";
 import OwnSystems from "@/components/site/OwnSystems";
 import {
   AILA_VIDEO_URL,
@@ -25,7 +30,6 @@ import {
   JSBS_AWARD_URL,
   NOTE_URL,
   CONSULT_MINUTES,
-  NFT_SHOWCASE_URL,
   PLANETARIUM_URL,
 } from "@/lib/site";
 
@@ -47,8 +51,8 @@ const pains = [
   },
   {
     pain: "試作はできたが、現場で続かない",
-    img: "pain-continue",
-    alt: "付箋の並ぶボードを見つめる人のイメージ",
+    img: "pain-continue-v2",
+    alt: "ノートパソコンを一緒に見ながら相談する男女のイメージ",
     situations: ["動くものはあるのに、使われなくなった。", "直せる人がいなくて、止まっている。"],
     fix: "人が確かめる手順と、改善の回し方まで含めて実装します。",
     support: ["実装・テスト", "公開後の保守"],
@@ -62,20 +66,27 @@ const pains = [
     situations: ["パスワードや鍵が、どこかに残っていないか不安。", "公開の直前に問題が見つかり、予定がずれる。"],
     fix: "秘密情報の混入、公開設定の穴、使っている部品の既知の弱点を調べ、直す順番をお示しします。",
     support: ["公開前の安全点検", "公開後の保守"],
-    proof: { label: "実例：自社の安全点検を見る", href: "#team" },
+    proof: { label: "守り方の3つの時点を見る", href: "#security" },
     action: { label: "相談する", href: "#contact", external: false },
     note: "調べるだけの点検です。攻撃を伴う診断や、認証の取得支援は含みません。",
   },
   {
     pain: "引き継ぎや情報整理が、人に偏っている",
-    img: "pain-handover",
-    alt: "机に付箋を並べて整理する人のイメージ",
+    img: "pain-handover-v2",
+    alt: "机の資料を整理している手元のイメージ",
     situations: ["名刺交換やお問い合わせの後の対応が、後回しになる。", "担当者がいないと、経緯が分からない。"],
     fix: "記録・共有・引き継ぎを、仕組みの側に移します。",
     support: ["業務自動化", "顧客対応の仕組み"],
     proof: { label: "実例：HubSpot・LINEの自動化を見る", href: "/proof#own" },
     action: { label: "相談する", href: "#contact", external: false },
   },
+];
+
+/* 情報漏えいへの備え。実際に行う確認だけを書き、攻撃を伴う診断や法律判断は含めない。 */
+const security = [
+  { icon: "code" as const, t: "つくるとき", d: "守る仕組みを、最初から組み込みます。", items: ["ログインと、見られる範囲の権限", "入力値の確認", "パスワードや鍵をコードに書かない"] },
+  { icon: "lock" as const, t: "公開する前", d: "漏れる入口がないかを点検します。", items: ["秘密情報の混入", "公開設定（HTTPSなど）の穴", "使っている部品の既知の弱点"] },
+  { icon: "refresh" as const, t: "公開したあと", d: "新しい弱点に、気づき続けます。", items: ["部品の更新と弱点情報の確認", "使わなくなった権限やアカウントの整理", "直す順番の見直し"] },
 ];
 
 const values = [
@@ -116,7 +127,7 @@ export default function Home() {
       {/* 1. HERO */}
       <section className="on-dark relative isolate overflow-hidden bg-night text-white">
         <HeroVideo />
-        <div className="mx-auto max-w-6xl px-5 pb-16 pt-20 md:px-8 md:pb-24 md:pt-28">
+        <div className="mx-auto max-w-6xl px-5 pb-16 pt-4 md:px-8 md:pb-24 md:pt-28">
           <p className="text-xs font-semibold tracking-[0.3em] text-gold-bright md:text-sm">
             TECH NOIR LABS ｜ AI AGENT ARCHITECTURE
           </p>
@@ -260,7 +271,7 @@ export default function Home() {
           </article>
           <article className="border border-ink bg-cream p-8 md:p-10">
             <Image
-              src="/images/sol-web.jpg"
+              src="/images/sol-web-v2.jpg"
               alt="ノートを取りながらパソコンに向かう人のイメージ"
               width={900}
               height={540}
@@ -288,6 +299,60 @@ export default function Home() {
         <p className="mt-2 text-xs text-ink-mute">写真はイメージです（生成画像）。</p>
       </Section>
 
+      {/* 情報漏えいへの備え */}
+      <Section
+        id="security"
+        tone="paper"
+        eyebrow="SECURITY"
+        title={
+          <>
+            <span className="ph">お客様の個人情報を、</span>
+            <span className="ph">漏らさないために。</span>
+          </>
+        }
+        lead="情報が漏れると、原因の調査とお客様への説明に追われ、仕事が止まります。つくる前、公開する前、公開したあとの3つの時点で確かめます。"
+      >
+        <ol className="grid gap-6 md:grid-cols-3">
+          {security.map((s, i) => (
+            <li key={s.t} className="border border-line bg-cream p-7">
+              <Icon name={s.icon} className="mb-4 h-10 w-10 text-gold" />
+              <p className="text-sm font-semibold text-gold">時点 {i + 1}</p>
+              <h3 className="mt-1 text-xl font-bold">{s.t}</h3>
+              <p className="mt-2 text-sm text-ink-soft">{s.d}</p>
+              <ul className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
+                {s.items.map((x) => (
+                  <li key={x} className="hang">・{x}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-8 flex gap-4 border-l-4 border-gold bg-cream p-6">
+          <Icon name="shield" className="h-8 w-8 shrink-0 text-gold" />
+          <p className="text-sm text-ink-soft">
+            不正アクセスによる漏えいや、1,000人を超える漏えいなどが起きた場合（そのおそれを含む）、事業者には個人情報保護委員会への報告と、本人への通知が求められます（
+            <a
+              href="https://www.ppc.go.jp/personalinfo/legal/leakAction/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gold underline underline-offset-4"
+            >
+              個人情報保護委員会の案内<span className="sr-only">（新しいタブ）</span>
+            </a>
+            ）。
+          </p>
+        </div>
+        <p className="mt-4 text-xs text-ink-mute">
+          対応するのは、設定・コード・部品・権限の確認と修正です。攻撃を伴う診断（ペネトレーションテスト）、認証の取得支援、法律上の判断は含みません。
+        </p>
+        <a
+          href="#contact"
+          className="mt-6 inline-flex min-h-11 items-center bg-gold px-5 text-sm font-semibold text-white"
+        >
+          自社の情報の守り方を相談する
+        </a>
+      </Section>
+
       {/* 4. 実装と成果 */}
       <Section
         id="work"
@@ -297,14 +362,6 @@ export default function Home() {
       >
         <div className="grid gap-6 md:grid-cols-3">
           <article className="flex flex-col border border-line bg-paper p-7">
-            <Image
-              src="/images/work-releasekey.jpg"
-              alt="ReleaseKeyの画面"
-              width={640}
-              height={400}
-              sizes="(min-width: 768px) 340px, 100vw"
-              className="mb-5 aspect-[16/10] w-full border border-line bg-night object-cover"
-            />
             <p className="inline-block self-start border border-gold px-2 py-0.5 text-xs font-semibold text-gold">
               ハッカソン提出物
             </p>
@@ -317,14 +374,6 @@ export default function Home() {
             </p>
           </article>
           <article className="flex flex-col border border-line bg-paper p-7">
-            <Image
-              src="/images/work-engawa.jpg"
-              alt="ZennのEngawa作品ページの画面"
-              width={640}
-              height={400}
-              sizes="(min-width: 768px) 340px, 100vw"
-              className="mb-5 aspect-[16/10] w-full border border-line bg-night object-cover"
-            />
             <p className="inline-block self-start border border-gold px-2 py-0.5 text-xs font-semibold text-gold">
               ハッカソン提出物
             </p>
@@ -344,22 +393,15 @@ export default function Home() {
             </a>
           </article>
           <article className="flex flex-col border border-line bg-paper p-7">
-            <Image
-              src="/images/tool-line.jpg"
-              alt="LINE登録特典の案内ページの画面"
-              width={640}
-              height={400}
-              sizes="(min-width: 768px) 340px, 100vw"
-              className="mb-5 aspect-[16/10] w-full border border-line bg-night object-cover"
-            />
             <p className="inline-block self-start border border-gold px-2 py-0.5 text-xs font-semibold text-gold">
               自社プロダクト・公開プロジェクト
             </p>
+            <FlowFigure steps={LINE_FLOW} className="mt-5" />
             <BrandMark brand="line" className="mt-5" />
             <h3 className="mt-4 text-xl font-bold">LINE配信の自動化基盤</h3>
             <p className="mt-2 text-sm text-ink-mute">Cloudflare Workers + D1</p>
             <p className="mt-4 flex-1 text-ink-soft">
-              OSSをベースに拡張し、本番で稼働させています。
+              OSSをベースに拡張し、本番で稼働させています。{LINE_SUPPORT}
             </p>
           </article>
         </div>
@@ -386,11 +428,11 @@ export default function Home() {
         <TechStack />
       </Section>
 
-      {/* 構想と作品 */}
+      {/* 自社のプロダクトの一例 */}
       <Section
         id="ventures"
         eyebrow="VENTURES & WORKS"
-        title="自社の構想と作品"
+        title="自社のプロダクトの一例"
       >
         <div className="grid gap-6 md:grid-cols-3">
           <article className="relative flex flex-col border border-line bg-paper p-6 transition-colors hover:border-gold">
@@ -537,7 +579,9 @@ export default function Home() {
             />
             <p className="text-xs font-semibold tracking-[0.2em] text-gold">NFT</p>
             <h3 className="mt-3 text-xl font-bold">NFT・デジタル作品</h3>
-            <p className="mt-3 flex-1 text-ink-soft">作品をNFTとして扱い、3D空間で展示する取り組みです。</p>
+            <p className="mt-3 flex-1 text-ink-soft">
+              作品をNFTとして扱い、3D空間で展示する取り組みです。あなたの中にある、まだ言葉になっていないイメージを、書道8段の審美眼で、感情に訴える表現に変えていきます。
+            </p>
             <ul className="mt-3">
               <li>
                 <a
@@ -559,41 +603,33 @@ export default function Home() {
                   3Dの展示空間に入る<span className="sr-only">（NFT・デジタル作品・新しいタブ）</span>
                 </a>
               </li>
-              <li>
-                <a
-                  href={NFT_SHOWCASE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
-                >
-                  YouTubeで展示を見る<span className="sr-only">（NFT・デジタル作品・新しいタブ）</span>
-                </a>
-              </li>
             </ul>
           </article>
         </div>
-        <figure className="mt-6 border border-line bg-paper p-3 md:p-4">
-          <Image
-            src="/images/aila-characters.jpg"
-            alt="A.I.L.A. FIGHTERSに登場するキャラクター12体"
-            width={1600}
-            height={900}
-            sizes="(min-width: 1152px) 1088px, 100vw"
-            className="w-full"
-          />
-          <figcaption className="mt-3 text-sm text-ink-soft">
-            <span className="ph">A.I.L.A. FIGHTERSの</span>
-            <span className="ph">キャラクター。</span>
-            <a
-              href={GAME_DEMO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4"
-            >
-              ブラウザで遊ぶ<span className="sr-only">（A.I.L.A. FIGHTERS・新しいタブ）</span>
-            </a>
-          </figcaption>
-        </figure>
+        <div className="mt-10 border border-line bg-paper p-4 md:p-6">
+          <h3 className="text-xl font-bold md:text-2xl">
+            <span className="ph">社会課題の象徴を、</span>
+            <span className="ph">3Dで動くキャラクターと</span>
+            <span className="ph">ゲームに。</span>
+          </h3>
+          <p className="mt-3 max-w-3xl text-ink-soft">
+            社会課題と聞くと、人は身構えて、難しいものだと感じがちです。だから、解決へのハードルを下げるために、エンターテインメントの力で社会に訴えかけます。
+          </p>
+          <p className="mt-3 max-w-3xl text-ink-soft">
+            A.I.L.A. FIGHTERSでは、社会課題を敵の「人」ではなく象徴として描き、倒すのではなく解きほぐします。この象徴たちを、3Dで動くキャラクターのIP（知的財産）に育てていくことを目指しています。
+          </p>
+          <div className="mt-6">
+            <SocialSymbols />
+          </div>
+          <a
+            href={GAME_DEMO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex min-h-11 items-center bg-gold px-5 text-sm font-semibold text-white"
+          >
+            ブラウザで遊ぶ<span className="sr-only">（A.I.L.A. FIGHTERS・新しいタブ）</span>
+          </a>
+        </div>
       </Section>
 
       {/* 5. 信頼の根拠 */}
@@ -606,22 +642,29 @@ export default function Home() {
       >
         <ul className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           <li className="bg-cream p-6">
-            <Icon name="code" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <p className="text-xs font-semibold tracking-[0.25em] text-ink-mute">経験</p>
+            </div>
             <p className="text-3xl font-bold text-gold">13年</p>
             <p className="mt-2 text-sm text-ink-soft">Web開発・制作の経験</p>
           </li>
           <li className="bg-cream p-6 lg:col-span-2">
-            <Icon name="calendar" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <p className="text-xs font-semibold tracking-[0.25em] text-ink-mute">創業</p>
+            </div>
             <p className="text-3xl font-bold text-gold">2019年12月</p>
-            <p className="mt-2 text-sm text-ink-soft">株式会社Limelienを創業（2026年12月に退任）。現在は Tech Noir Labs として活動</p>
+            <p className="mt-2 text-sm text-ink-soft">株式会社Limelien（資本金500万円・資本準備金2,000万円）を創業し、2026年12月に退任。現在は Tech Noir Labs として活動</p>
           </li>
           <li className="bg-cream p-6">
-            <Icon name="team" className="mb-3 h-7 w-7 text-gold" />
-            <Image src="/images/oneship.png" alt="ソフトバンク ONE SHIP ビジネスパートナー" width={900} height={469} className="h-14 w-auto" />
-            <p className="mt-3 text-sm text-ink-soft">株式会社Limelienとして、2020年11月にソフトバンク ONE SHIP に加盟</p>
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <Image src="/images/oneship.png" alt="ソフトバンク ONE SHIP ビジネスパートナー" width={900} height={469} className="h-12 w-auto" />
+            </div>
+            <p className="text-sm text-ink-soft">株式会社Limelienとして、2020年11月にソフトバンク ONE SHIP に加盟</p>
           </li>
           <li className="bg-cream p-6">
-            <Icon name="book" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <Image src="/images/logos/amazon.png" alt="Amazon" width={48} height={48} className="h-10 w-auto" />
+            </div>
             <p className="text-3xl font-bold text-gold">9冊</p>
             <p className="mt-2 text-sm text-ink-soft">
               書籍を出版。『AIエージェント設計論』ほか（
@@ -637,27 +680,34 @@ export default function Home() {
             </p>
           </li>
           <li className="bg-cream p-6">
-            <Icon name="globe" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <Flags />
+            </div>
             <p className="text-3xl font-bold text-gold">4か国</p>
             <p className="mt-2 text-sm text-ink-soft">
               初版『Re-Verse Civilization』の刊行国：日本・米国・中国・スペイン
             </p>
           </li>
           <li className="bg-cream p-6">
-            <Icon name="team" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <Image src="/images/ethglobal.png" alt="ETHGlobal" width={334} height={90} className="h-8 w-auto" />
+            </div>
             <p className="text-3xl font-bold text-gold">2026年9月</p>
             <p className="mt-2 text-sm text-ink-soft">ETHGlobal Tokyo 2026 にチームで出場</p>
-            <Image src="/images/ethglobal.png" alt="ETHGlobal" width={334} height={90} className="mt-3 h-7 w-auto" />
           </li>
           <li className="bg-cream p-6">
-            <Icon name="mic" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <p className="text-xs font-semibold tracking-[0.25em] text-ink-mute">セミナー講師</p>
+            </div>
             <p className="text-3xl font-bold text-gold">2026年11月</p>
             <p className="mt-2 text-sm text-ink-soft">
               「はじめての Claude Code 実演セミナー」（オンライン）で講師を担当
             </p>
           </li>
           <li className="bg-cream p-6">
-            <Icon name="pen" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <Image src="/images/logos/qiita.png" alt="Qiita" width={160} height={160} className="h-10 w-auto" />
+            </div>
             <p className="text-3xl font-bold text-gold">186本</p>
             <p className="mt-2 text-sm text-ink-soft">
               Qiitaに公開した記事。2026年12月16日時点（
@@ -673,7 +723,9 @@ export default function Home() {
             </p>
           </li>
           <li className="bg-cream p-6">
-            <Icon name="pen" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <Image src="/images/logos/zenn.png" alt="Zenn" width={160} height={160} className="h-10 w-auto" />
+            </div>
             <p className="text-3xl font-bold text-gold">48本</p>
             <p className="mt-2 text-sm text-ink-soft">
               Zennに公開した記事。ほかに本が2冊。2026年12月16日時点（
@@ -689,7 +741,9 @@ export default function Home() {
             </p>
           </li>
           <li className="bg-cream p-6">
-            <Icon name="pen" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <Image src="/images/logos/note.png" alt="note" width={160} height={160} className="h-10 w-auto" />
+            </div>
             <p className="text-3xl font-bold text-gold">302本</p>
             <p className="mt-2 text-sm text-ink-soft">
               noteに公開した記事。2026年12月16日時点（
@@ -705,7 +759,9 @@ export default function Home() {
             </p>
           </li>
           <li className="bg-cream p-6">
-            <Icon name="mic" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <Image src="/images/logos/fukugyo.png" alt="複業先生" width={400} height={210} className="h-10 w-auto" />
+            </div>
             <p className="text-2xl font-bold text-gold">高校生に講演</p>
             <p className="mt-2 text-sm text-ink-soft">
               <a
@@ -714,20 +770,24 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="font-semibold text-gold underline underline-offset-4"
               >
-                復業先生<span className="sr-only">（新しいタブ）</span>
+                複業先生<span className="sr-only">（新しいタブ）</span>
               </a>
               で、高校生に向けて講演しています。講演先は<span className="whitespace-nowrap">熊本市立必由館高等学校</span>ほか。
             </p>
           </li>
           <li className="bg-cream p-6 lg:col-span-2">
-            <Icon name="music" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <p className="text-xs font-semibold tracking-[0.25em] text-ink-mute">音楽配信</p>
+            </div>
             <p className="text-3xl font-bold text-gold">70,768回</p>
             <p className="mt-2 text-sm text-ink-soft">
               累計の音楽配信再生数。これまでの配信作品は、世界22の国と地域で再生されました。
             </p>
           </li>
           <li className="bg-cream p-6">
-            <Icon name="award" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <span className="bg-night px-3 py-2"><Image src="/images/logos/borderless.png" alt="ボーダレス・ジャパン" width={300} height={35} className="h-4 w-auto" /></span>
+            </div>
             <p className="text-2xl font-bold text-gold">審査員特別賞</p>
             <p className="mt-2 text-sm text-ink-soft">
               ジャパンソーシャルビジネスサミット<span className="whitespace-nowrap">（第2回）</span>で受賞（
@@ -743,14 +803,18 @@ export default function Home() {
             </p>
           </li>
           <li className="bg-cream p-6 sm:col-span-2 lg:col-span-1">
-            <Icon name="news" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <p className="text-xs font-semibold tracking-[0.25em] text-ink-mute">掲載</p>
+            </div>
             <p className="text-2xl font-bold text-gold">メディア掲載</p>
             <p className="mt-2 text-sm text-ink-soft">
               NEO HILLS JAPAN
             </p>
           </li>
           <li className="bg-cream p-6 sm:col-span-2 lg:col-span-4">
-            <Icon name="search" className="mb-3 h-7 w-7 text-gold" />
+            <div className="mb-4 flex h-14 items-center border-b border-line pb-4">
+              <Image src="/images/logos/google.png" alt="Google" width={64} height={64} className="h-10 w-10" />
+            </div>
             <p className="text-2xl font-bold text-gold">検索SEO1位</p>
             <p className="mt-2 text-sm text-ink-soft">
               <span className="ph">「ACEs ヤングケアラー」のGoogle検索で、</span>
@@ -770,6 +834,10 @@ export default function Home() {
               </Link>
             </p>
           </li>
+          <li className="bg-cream p-6 sm:col-span-2 lg:col-span-4">
+            <h3 className="text-base font-bold">音楽の配信先（TuneCore Japan経由）</h3>
+            <MusicStores />
+          </li>
         </ul>
       </Section>
 
@@ -777,7 +845,7 @@ export default function Home() {
       <Section
         id="founder"
         eyebrow="FOUNDER"
-        title="つくる人：田前 秀樹"
+        title="開発者：田前 秀樹"
       >
         <div className="grid items-start gap-10 md:grid-cols-[200px_1fr]">
           <Image
@@ -839,8 +907,8 @@ export default function Home() {
         lead="どの段階でも、任せる前に定義し、任せた後に確かめます。"
       >
         <Image
-              src="/images/consult.jpg"
-              alt="向かい合って話を聞き、ノートを取る打ち合わせのイメージ"
+              src="/images/consult-v3.jpg"
+              alt="画面を一緒に見て進め方を確かめる男女のイメージ"
               width={1200}
               height={500}
               sizes="(min-width: 1152px) 1088px, 100vw"

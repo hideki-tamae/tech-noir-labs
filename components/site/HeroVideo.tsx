@@ -21,25 +21,28 @@ export default function HeroVideo() {
 
   return (
     <>
-      <video
-        ref={ref}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/images/hero-people.jpg"
-        aria-hidden="true"
-        tabIndex={-1}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        className="absolute inset-0 -z-20 h-full w-full object-cover opacity-70"
-      >
-        <source src="/Videos/hero-people.mp4" type="video/mp4" />
-      </video>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-night/80 via-night/70 to-night md:bg-gradient-to-r md:from-night/95 md:via-night/70 md:to-night/30"
-      />
+      {/* スマホは文字の上に映像を置き、人の表情が隠れないようにする。 */}
+      <div className="relative aspect-[4/3] w-full md:absolute md:inset-0 md:-z-10 md:aspect-auto">
+        <video
+          ref={ref}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/images/hero-people-v3.jpg"
+          aria-hidden="true"
+          tabIndex={-1}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          className="absolute inset-0 h-full w-full object-cover object-[68%_center] md:object-center md:opacity-70"
+        >
+          <source src="/Videos/hero-people-v3.mp4" type="video/mp4" />
+        </video>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-night to-transparent to-40% md:bg-gradient-to-r md:from-night/95 md:via-night/70 md:to-night/30 md:to-100%"
+        />
+      </div>
       <button
         type="button"
         onClick={toggle}

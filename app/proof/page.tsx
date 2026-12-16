@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { BookingCta } from "@/components/site/Cta";
 import { BrandMark } from "@/components/site/BrandMark";
+import FlowFigure, { type FlowStep } from "@/components/site/FlowFigure";
+import { HUBSPOT_FLOW, LINE_FLOW, LINE_SUPPORT, N8N_FLOW } from "@/lib/flows";
 import {
   AILA_VIDEO_URL,
   CONSULT_MINUTES,
@@ -16,8 +18,8 @@ import {
   HAIS_VOICE_URL,
   HAIS_URL,
   GAME_DEMO_URL,
-  NFT_SHOWCASE_URL,
   PLANETARIUM_URL,
+  OMORI_URL,
 } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -31,7 +33,8 @@ export const metadata: Metadata = {
 type Item = {
   name: string;
   meta?: string;
-  logo?: "ethglobal" | "zenn" | "line";
+  logo?: "ethglobal" | "zenn" | "line" | "hubspot" | "n8n";
+  flow?: FlowStep[];
   role?: string;
   body: string;
   image?: { src: string; alt: string; width: number; height: number; note?: string };
@@ -85,7 +88,8 @@ function Group({
                     {it.image.note && <figcaption className="mt-2 text-xs text-ink-mute">{it.image.note}</figcaption>}
                   </figure>
                 )}
-                {(it.logo === "zenn" || it.logo === "line") && <BrandMark brand={it.logo} className="mb-4" />}
+                {it.flow && <FlowFigure steps={it.flow} className="mb-5" />}
+                {it.logo && it.logo !== "ethglobal" && <BrandMark brand={it.logo} className="mb-4" />}
                 {it.logo === "ethglobal" && (
                   <Image src="/images/ethglobal.png" alt="ETHGlobal" width={334} height={90} className="mb-4 h-9 w-auto self-start" />
                 )}
@@ -153,7 +157,6 @@ const own: Item[] = [
     links: [
       { href: NFT_COLLECTION_URL, label: "OpenSeaで作品を見る" },
       { href: NFT_GALLERY_URL, label: "3Dの展示空間に入る" },
-      { href: NFT_SHOWCASE_URL, label: "YouTubeで展示を見る" },
     ],
   },
   {
@@ -169,13 +172,14 @@ const own: Item[] = [
     name: "LINE配信の自動化基盤",
     logo: "line",
     meta: "Cloudflare Workers + D1",
-    body: "OSSをベースに拡張した配信基盤。本番で稼働しています。",
+    body: `OSSをベースに拡張した配信基盤。本番で稼働しています。${LINE_SUPPORT}`,
+    flow: LINE_FLOW,
   },
   {
     name: "A.I.L.A. FIGHTERS",
     meta: "ブラウザで遊べる3D格闘ゲーム",
     body: "社会課題の象徴と向き合い、倒すのではなく解きほぐしていく世界観のゲームです。",
-    image: { src: "/images/aila-characters.jpg", alt: "A.I.L.A. FIGHTERSに登場するキャラクター12体", width: 1600, height: 900 },
+    image: { src: "/images/social-symbols.jpg", alt: "A.I.L.A. FIGHTERSに登場する、社会課題の象徴12体", width: 1600, height: 900 },
     links: [
       { href: GAME_DEMO_URL, label: "ブラウザで遊ぶ" },
       { href: AILA_VIDEO_URL, label: "YouTubeで制作の様子を見る" },
@@ -192,23 +196,32 @@ const own: Item[] = [
   {
     name: "n8nによる業務自動化ワークフロー",
     meta: "n8n",
+    logo: "n8n",
+    flow: N8N_FLOW,
     body: "定型の連絡・整理作業を自動化するワークフローを、自社の業務で設計・運用しています。",
   },
   {
     name: "HubSpot 名刺フォローアップ自動化",
+    logo: "hubspot",
+    flow: HUBSPOT_FLOW,
     meta: "稼働中・自社業務で使用",
     body: "名刺情報から企業調査・お礼メールの下書き作成・HubSpotへの書き戻しまでを行う仕組み。メールは送信せず、下書きを人が確認してから使う設計です。",
     role: "設計・実装",
   },
   {
-    name: "心の重み偏差値マップ",
-    meta: "見えない重荷を可視化する",
-    body: "目に見えにくい「重さ」を、見渡せる形にする取り組みです。",
+    name: "心の重り偏差値マップ",
+    meta: "Webアプリ｜見えない重荷を可視化する",
+    body: "これまで背負ってきた重さを、質問に答えて地図のように眺めるWebアプリです（無料・約3分）。医療上の診断ではありません。",
+    image: { src: "/images/omori-app-v1.jpg", alt: "心の重り偏差値マップのイメージ。等高線の地図の上に置かれた金色のバーベル", width: 1280, height: 838 },
+    links: [
+      { href: OMORI_URL, label: "アプリを試す" },
+    ],
   },
   {
     name: "『AIエージェント設計論』",
     meta: "書籍（著者）",
     body: "AIエージェントの設計の考え方をまとめた書籍。Amazonで出版し、実践編はZennで公開しています。",
+    image: { src: "/images/book-agent-v1.jpg", alt: "書籍『AIエージェント設計論』の表紙", width: 1280, height: 838 },
   },
   {
     name: "ACEs×ヤングケアラーの記事",
