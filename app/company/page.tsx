@@ -61,51 +61,76 @@ export default function CompanyPage() {
           </h2>
           <div className="mt-8 space-y-6 text-ink-soft md:text-lg">
             <p>
-              <span className="ph">約20年、</span>
-              <span className="ph">統合失調症の母を</span>
+              <span className="ph">約20年にわたり、</span>
+              <span className="ph">統合失調症を抱える母を</span>
               <span className="ph">家族として支えてきました。</span>
             </p>
             <p>
-              <span className="ph">父は高校の教師、</span>
-              <span className="ph">祖父は農林水産省の所長という、</span>
-              <span className="ph">恵まれた家に生まれました。</span>
+              <span className="ph">父は高校教師、</span>
+              <span className="ph">祖父は農林水産省の</span>
+              <span className="ph">所長を務めるなど、</span>
+              <span className="ph">社会的には恵まれた</span>
+              <span className="ph">家庭環境に生まれました。</span>
             </p>
             <p>
-              <span className="ph">それでも、</span>
-              <span className="ph">助けてと言えず、</span>
-              <span className="ph">支援も届きませんでした。</span>
-              <span className="ph">それほど、</span>
-              <span className="ph">家の中の困りごとは</span>
-              <span className="ph">難しい問題なのだと思います。</span>
+              <span className="ph">しかし、家庭の中には、</span>
+              <span className="ph">外からは見えにくい</span>
+              <span className="ph">困難がありました。</span>
+              <span className="ph">助けを求めることも、</span>
+              <span className="ph">必要な支援に</span>
+              <span className="ph">つながることも</span>
+              <span className="ph">できませんでした。</span>
+              <span className="ph">その経験から、</span>
+              <span className="ph">家庭内の困りごとは、</span>
+              <span className="ph">本人や家族の努力だけでは</span>
+              <span className="ph">解決できず、</span>
+              <span className="ph">既存の支援制度にも</span>
+              <span className="ph">つながりにくい、</span>
+              <span className="ph">複雑な社会課題なのだと</span>
+              <span className="ph">実感しました。</span>
             </p>
             <p>
-              <span className="ph">その環境で、</span>
+              <span className="ph">私自身、</span>
               <span className="ph">ACEs（逆境的小児期体験）の</span>
               <span className="ph">10項目のうち、</span>
-              <span className="ph">18歳までに7つ、</span>
-              <span className="ph">30歳までに8つを経験しました。</span>
-              <span className="ph">国や今の制度の仕組みだけでは</span>
-              <span className="ph">解けない複雑な問題があると、</span>
-              <span className="ph">原体験を通じて知り、</span>
-              <span className="ph">創業を決めました。</span>
+              <span className="ph">18歳までに7項目、</span>
+              <span className="ph">30歳までに8項目を</span>
+              <span className="ph">経験しています。</span>
+              <span className="ph">こうした原体験を通じて、</span>
+              <span className="ph">解決しきれない</span>
+              <span className="ph">困難な問題に</span>
+              <span className="ph">向き合う必要性を感じ、</span>
+              <span className="ph">創業を決意しました。</span>
             </p>
             <p>
-              <span className="ph">ITに加えて、</span>
+              <span className="ph">また、IT分野に加え、</span>
               <span className="ph">医療機器、介護、</span>
               <span className="ph">障害福祉の分野でも、</span>
               <span className="ph">仕事を通じて通算10年以上、</span>
-              <span className="ph">現場で困っている人たちの</span>
-              <span className="ph">ケアの最前線に</span>
-              <span className="ph">関わってきました。</span>
+              <span className="ph">医療・介護・福祉の現場に</span>
+              <span className="ph">携わってきました。</span>
             </p>
             <p>
-              <span className="ph">訪ねた介護施設は100か所以上、</span>
-              <span className="ph">病院は20か所以上。</span>
-              <span className="ph">営業の現場での訪問と面談は、</span>
-              <span className="ph">累計で10,000件を超えました。</span>
+              <span className="ph">これまでに関わった</span>
+              <span className="ph">介護施設は100か所以上、</span>
+              <span className="ph">病院は30か所以上。</span>
+              <span className="ph">営業、対人ケア、</span>
+              <span className="ph">相談・面談など、</span>
+              <span className="ph">仕事を通じて</span>
+              <span className="ph">人と直接関わってきた機会は</span>
+              <span className="ph">累計10,000件を超えました。</span>
             </p>
             <p>
-              「人の意思は揺らぐ。しかし、コードは決して裏切らない。」揺らぎを否定するのではなく、揺らいでも続けられるよう、AIに任せる範囲と人が確かめる範囲をはっきり分けて設計します。
+              <span className="ph">「人の意思は揺らぐ。</span>
+              <span className="ph">しかし、コードは</span>
+              <span className="ph">決して裏切らない。」</span>
+            </p>
+            <p>
+              <span className="ph">揺らぎを否定するのではなく、</span>
+              <span className="ph">揺らいでも続けられるよう、</span>
+              <span className="ph">AIに任せる範囲と</span>
+              <span className="ph">人が確かめる範囲を</span>
+              <span className="ph">はっきり分けて設計します。</span>
             </p>
           </div>
         </div>
