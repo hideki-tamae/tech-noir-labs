@@ -245,7 +245,7 @@ const hack: Item[] = [
     name: "Engawa（縁側）",
     logo: "zenn",
     meta: "Next.js / Cloud Run",
-    body: "支援の「引き継ぎ」を扱うツール。第5回 Agentic AI Hackathon with Google Cloud に提出しました。",
+    body: "支援の「引き継ぎ」を扱うツール。第5回 Agentic AI Hackathon with Google Cloud に提出しました。窓口ごとに何度も同じ説明をする手間を省き、行政、病院、支援者、お客様の問題解決を速くすることを目指しています。",
     links: [
       { href: ENGAWA_URL, label: "Zennで作品ページを見る" },
     ],

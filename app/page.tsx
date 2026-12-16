@@ -381,7 +381,7 @@ export default function Home() {
             <h3 className="mt-4 text-xl font-bold">Engawa（縁側）</h3>
             <p className="mt-2 text-sm text-ink-mute">Next.js / Cloud Run</p>
             <p className="mt-4 flex-1 text-ink-soft">
-              支援の「引き継ぎ」を扱うツール。ハッカソンに提出しました。
+              支援の「引き継ぎ」を扱うツール。ハッカソンに提出しました。窓口ごとに何度も同じ説明をする手間を省き、行政、病院、支援者、お客様の問題解決を速くすることを目指しています。
             </p>
             <a
               href={ENGAWA_URL}
@@ -907,10 +907,10 @@ export default function Home() {
         lead="どの段階でも、任せる前に定義し、任せた後に確かめます。"
       >
         <Image
-              src="/images/consult-v3.jpg"
-              alt="画面を一緒に見て進め方を確かめる男女のイメージ"
-              width={1200}
-              height={500}
+              src="/images/consult-v4.jpg"
+              alt="担当者がタブレットを使い、相談者と笑顔で進め方を確かめているイメージ"
+              width={1600}
+              height={667}
               sizes="(min-width: 1152px) 1088px, 100vw"
               className="mb-8 aspect-[16/9] w-full bg-night object-cover md:aspect-[12/5]"
             />
