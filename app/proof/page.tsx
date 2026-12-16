@@ -179,21 +179,13 @@ const own: Item[] = [
     flow: LINE_FLOW,
   },
   {
-    name: "冬空の灯",
+    name: "冬空の灯／PLANETARIUM",
     meta: "音楽アルバム",
-    body: "田前 秀樹の音楽アルバム（Touka no Akari）。",
-    image: { src: "/images/touka-no-akari.jpg", alt: "アルバム『冬空の灯』のジャケット", width: 900, height: 900 },
+    body: "田前 秀樹の音楽アルバム2作品です。『冬空の灯』（Touka no Akari）と、生成AIと協働してつくった全14曲の『PLANETARIUM』。PLANETARIUMは、制作開始から約\u206077時間で全曲の配信用音源がそろい、作品ページは日本語版と英語版を公開しています。",
+    image: { src: "/images/albums-pair.jpg", alt: "アルバム『冬空の灯』のジャケットと、PLANETARIUMのイメージ", width: 1280, height: 1000 },
     links: [
-      { href: TOUKA_URL, label: "作品ページを見る" },
-    ],
-  },
-  {
-    name: "PLANETARIUM",
-    meta: "音楽アルバム（生成AIと協働）",
-    body: "生成AIと協働してつくった全14曲の音楽作品です。制作開始から約\u206077時間で全曲の配信用音源がそろい、作品ページは日本語版と英語版を公開しています。",
-    image: { src: "/images/planetarium-square.jpg", alt: "PLANETARIUMのイメージ。星を指さす子どもと、その背を支える大人", width: 900, height: 900 },
-    links: [
-      { href: PLANETARIUM_URL, label: "作品ページを見る" },
+      { href: TOUKA_URL, label: "冬空の灯を見る" },
+      { href: PLANETARIUM_URL, label: "PLANETARIUMを見る" },
     ],
   },
   {
