@@ -67,11 +67,12 @@ export default function Story() {
             <span className="ph">ありました。</span>
           </p>
           <p>
-            <span className="ph">私が</span>
             <span className="ph">30歳のとき、</span>
             <span className="ph">母を</span>
             <span className="ph">自死で</span>
-            <span className="ph">亡くしました。</span>
+            <span className="ph">亡くす</span>
+            <span className="ph">経験を</span>
+            <span className="ph">しました。</span>
           </p>
           <p>
             <span className="ph">人生で</span>
@@ -86,7 +87,7 @@ export default function Story() {
             <span className="ph">あります。</span>
           </p>
           <p>
-            <span className="ph">私自身、</span>
+            <span className="ph">自身は、</span>
             <span className="ph">ACEs（逆境的</span>
             <span className="ph">小児期体験）の</span>
             <span className="ph">10項目のうち、</span>
