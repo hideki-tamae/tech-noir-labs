@@ -1,0 +1,102 @@
+import Section from "./Section";
+import { PageCta } from "./Cta";
+
+/* 自社で実際に使っている仕組み。結果だけを載せ、作り方は公開しない方針。 */
+const roles = [
+  { role: "受付・ご案内", value: "登録してくれた方へ、次のご案内が順番に届きます。", status: "稼働中" },
+  { role: "集客・出版", value: "一つのテーマを、書籍・記事・動画に広げて届けます。", status: "稼働中" },
+  { role: "数字の集計", value: "友だち数や訪問数を定期的に集め、次の打ち手の材料にします。", status: "稼働中" },
+  { role: "見張り番", value: "毎朝、リンク切れや配信の遅れを点検し、異常を知らせます。", status: "稼働中" },
+  { role: "公開前の点検", value: "誇大な表現や案内の抜けを、公開する前に洗い出します。", status: "稼働中" },
+  { role: "開発", value: "思いついた構想を、触って確かめられる形にします。", status: "稼働中" },
+  { role: "制作", value: "音楽・映像・ゲームを、企画から公開まで形にします。", status: "稼働中" },
+  { role: "営業事務", value: "名刺交換のあとの下調べと、お礼メールの下書きを任せます。", status: "開発中" },
+] as const;
+
+const trials = [
+  {
+    label: "無料の診断",
+    title: "AI委任診断",
+    body: "あなたの仕事のうち、どこをAIに任せられそうかを確かめられます。",
+    href: "https://tnl-ai-delegation.vercel.app",
+    cta: "診断してみる",
+  },
+  {
+    label: "ゲームのデモ",
+    title: "A.I.L.A. FIGHTERS",
+    body: "社会課題の象徴を「浄化」する格闘ゲームを、ブラウザで体験できます。",
+    href: "https://reverse-demo.pages.dev/",
+    cta: "遊んでみる",
+  },
+  {
+    label: "LINE登録の特典",
+    title: "AIエージェント無料プレゼント",
+    body: "同じ説明をAIに何度も繰り返している方へ、特典をお渡ししています。",
+    href: "https://tnl-line-lp.vercel.app",
+    cta: "特典を見る",
+  },
+  {
+    label: "セルフチェック",
+    title: "心の重り偏差値マップ",
+    body: "抱えている重さを、地図のように眺めるためのツールです。医療上の診断ではありません。",
+    href: "https://omori-hensachi.vercel.app",
+    cta: "試してみる",
+  },
+];
+
+export default function OwnSystems() {
+  return (
+    <>
+      <Section
+        id="team"
+        tone="night"
+        eyebrow="OUR OWN OPERATIONS"
+        title={
+          <>
+            <span className="ph">7人分の役割を、</span>
+            <span className="ph">一人とAIで。</span>
+          </>
+        }
+        lead="お客様に提案する前に、まず自社の仕事で使っています。任せるところはAIに任せ、送信や公開などの大事な判断は人が確かめます。"
+      >
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {roles.map((r) => (
+            <li key={r.role} className="border border-white/15 bg-night-2 p-6">
+              <p className={`text-xs font-semibold ${r.status === "稼働中" ? "text-gold-bright" : "text-white/70"}`}>
+                {r.status}
+              </p>
+              <h3 className="mt-3 text-lg font-bold">{r.role}</h3>
+              <p className="mt-3 text-sm text-white/80">{r.value}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-white/70">7人分は、稼働中の役割の数です。作業時間を測った値ではありません。</p>
+        <div className="mt-8">
+          <p className="mb-4 text-lg font-bold">あなたの会社では、どの役割から任せますか？</p>
+          <PageCta href="#contact">任せたい役割を相談する</PageCta>
+        </div>
+      </Section>
+
+      <Section id="try" tone="paper" eyebrow="TRY IT" title="いま、触って確かめられます" lead="説明を読むより、まず一つ試してみてください。">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {trials.map((t) => (
+            <li key={t.title} className="relative flex flex-col border border-line bg-cream p-6 transition-colors hover:border-gold">
+              <p className="text-xs font-semibold text-gold">{t.label}</p>
+              <h3 className="mt-3 text-lg font-bold">{t.title}</h3>
+              <p className="mt-3 flex-1 text-sm text-ink-soft">{t.body}</p>
+              <a
+                href={t.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4 after:absolute after:inset-0"
+              >
+                {t.cta}
+                <span className="sr-only">（{t.title}・新しいタブ）</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </>
+  );
+}

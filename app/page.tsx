@@ -5,6 +5,7 @@ import Section from "@/components/site/Section";
 import TechStack from "@/components/site/TechStack";
 import { BookingCta, PageCta } from "@/components/site/Cta";
 import { BrandMark } from "@/components/site/BrandMark";
+import OwnSystems from "@/components/site/OwnSystems";
 import {
   AILA_VIDEO_URL,
   AMAZON_AUTHOR_URL,
@@ -199,6 +200,8 @@ export default function Home() {
       </Section>
 
       {/* 4. 実装と成果 */}
+      <OwnSystems />
+
       <Section
         id="work"
         eyebrow="WORK"
