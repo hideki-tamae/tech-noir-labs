@@ -175,7 +175,6 @@ export default function Home() {
               </dd>
             </div>
           </dl>
-          <p className="mt-4 text-xs text-white/60">背景の映像は、生成した画像によるイメージです。</p>
         </div>
       </section>
 
@@ -238,7 +237,6 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-xs text-ink-mute">写真はイメージです（生成画像）。</p>
       </Section>
 
       {/* 3. 中核サービス */}
@@ -298,7 +296,6 @@ export default function Home() {
           <span className="font-semibold text-ink">そのほか：</span>
           企業向けのAI導入・開発相談、Kindle出版の伴走、執筆、講演、ワークショップも受け付けています。
         </p>
-        <p className="mt-2 text-xs text-ink-mute">写真はイメージです（生成画像）。</p>
       </Section>
 
       {/* 情報漏えいへの備え */}
@@ -926,7 +923,6 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-xs text-ink-mute">写真はイメージです（生成画像）。</p>
       </Section>
 
       {/* 9. 最後の相談CTA */}
@@ -981,7 +977,6 @@ export default function Home() {
               sizes="(min-width: 1024px) 380px, 100vw"
               className="w-full"
             />
-            <figcaption className="mt-2 text-xs text-white/60">写真はイメージです（生成画像）。</figcaption>
           </figure>
         </div>
       </section>

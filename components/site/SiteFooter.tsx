@@ -55,7 +55,11 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10 px-5 py-6 text-center text-xs text-white/60">
-        &copy; 2026 Hideki Tamae / Tech Noir Labs. All rights reserved.
+        <p>&copy; 2026 Hideki Tamae / Tech Noir Labs. All rights reserved.</p>
+        <p className="mt-2">
+          <span className="ph">※一部ビジュアルにはイメージ画像</span>
+          <span className="ph">（AI生成を含む）を使用しています。</span>
+        </p>
       </div>
     </footer>
   );
