@@ -4,6 +4,7 @@ import "./globals.css";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { GA_SNIPPET } from "@/lib/ga";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -79,6 +80,8 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        {/* 閲覧とリンクのクリックの計測（Google アナリティクス 4） */}
+        {process.env.NODE_ENV === "production" && <script dangerouslySetInnerHTML={{ __html: GA_SNIPPET }} />}
         {/* 閲覧数の計測（Vercel Web Analytics）。本番のビルドでだけ読み込む */}
         {process.env.NODE_ENV === "production" && (
           <>

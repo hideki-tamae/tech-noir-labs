@@ -28,6 +28,17 @@ export default function PrivacyPage() {
             </p>
           </section>
           <section>
+            <h2 className="text-xl font-bold text-ink">Google アナリティクスの利用</h2>
+            <p className="mt-3">
+              どのページが読まれ、どのリンクが押されたかを知るために、Google LLCの「Google アナリティクス」を使っています。Cookieを使い、閲覧したページ、押したリンク、参照元、端末やブラウザの種類、おおよその地域などの情報がGoogleに送られます。お名前やメールアドレスは送りません。サイトの改善の目的にのみ使います。
+            </p>
+            <p className="mt-3">
+              送信を止めたい場合は、ブラウザでCookieを無効にするか、
+              <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Googleのオプトアウト アドオン</a>
+              をご利用ください。
+            </p>
+          </section>
+          <section>
             <h2 className="text-xl font-bold text-ink">メールでのご連絡</h2>
             <p className="mt-3">
               <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">{CONTACT_EMAIL}</a>
