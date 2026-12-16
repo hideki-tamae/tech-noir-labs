@@ -30,8 +30,8 @@ const trials = [
     label: "ゲームのデモ",
     title: "A.I.L.A. FIGHTERS",
     img: "aila-fighters",
-    body: "社会課題の象徴と向き合う格闘ゲームを、ブラウザで体験できます。",
-    href: "https://reverse-demo.pages.dev/",
+    body: "社会課題の象徴と向き合う格闘ゲームを、ブラウザで体験できます（英語版・PC向け）。",
+    href: "https://aila-fighters-en-k7q3.pages.dev/",
     cta: "遊んでみる",
   },
   {
