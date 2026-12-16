@@ -29,14 +29,14 @@ export default function HeroVideo() {
           loop
           playsInline
           preload="metadata"
-          poster="/images/hero-people-v3.jpg"
+          poster="/images/hero-people-v6.jpg"
           aria-hidden="true"
           tabIndex={-1}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           className="absolute inset-0 h-full w-full object-cover object-[68%_center] md:object-center md:opacity-70"
         >
-          <source src="/Videos/hero-people-v3.mp4" type="video/mp4" />
+          <source src="/Videos/hero-people-v6.mp4" type="video/mp4" />
         </video>
         <div
           aria-hidden="true"
