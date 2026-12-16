@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AlexaCredit from "@/components/site/AlexaCredit";
 import Image from "next/image";
+import Consult from "@/components/site/Consult";
 import Link from "next/link";
 import { BookingCta } from "@/components/site/Cta";
 import { BrandMark } from "@/components/site/BrandMark";
@@ -254,7 +255,7 @@ const hack: Item[] = [
     name: "Engawa（縁側）",
     logo: "zenn",
     meta: "Next.js / Cloud Run",
-    body: "支援の「引き継ぎ」を扱うツール。第5回 Agentic AI Hackathon with Google Cloud に提出しました。窓口ごとに何度も同じ説明をする手間を省き、行政、病院、支援者、お客様の問題解決を速くすることを目指しています。",
+    body: "支援の「引き継ぎ」を扱うツール。第5回 Agentic AI Hackathon with Google Cloud に提出しました。窓口ごとに何度も同じ説明をする手間を省き、行政、病院、支援者、お客様の問題解決を速くすることを目指しています。AIの振る舞いを確かめる評価40件と、自動テスト132件に合格しています（2026年12月17日に確認）。",
     links: [
       { href: ENGAWA_URL, label: "Zennで作品ページを見る" },
     ],
@@ -276,25 +277,6 @@ const models: { name: string; goal: string; body: string }[] = [
     name: "Healthcare & Clinic",
     goal: "問診前の情報整理を支える",
     body: "個人情報の取り扱いを最小限にしたうえで、受付前の情報整理を支援する構成。",
-  },
-];
-
-/* 実際のお客様の声や実績ではなく、相談内容を想定した例。イニシャルや感想文は付けない。 */
-const consultExamples = [
-  {
-    theme: "n8nでの業務自動化",
-    ask: "問い合わせへの返信や転記を毎回手でやっていて、時間が足りない。",
-    plan: "作業の流れを書き出し、自動にする部分と、人が確認してから進める部分を分けて組みます。",
-  },
-  {
-    theme: "HubSpotの顧客対応",
-    ask: "名刺交換のあと、お礼の連絡や記録が後回しになってしまう。",
-    plan: "コンタクトの情報整理とお礼メールの下書きを自動化し、送信は人が内容を読んでから行う形にします。",
-  },
-  {
-    theme: "書籍づくりの伴走",
-    ask: "本にしたい経験はあるのに、構成が決まらず書き進められない。",
-    plan: "話を聞きながら目次を組み立て、原稿づくりからKindle出版の手順まで一緒に進めます。",
   },
 ];
 
@@ -379,33 +361,7 @@ export default function ProofPage() {
           </div>
         </section>
 
-        <section id="examples" aria-labelledby="examples-h" className="border-t border-line py-14 md:py-20">
-          <div className="mx-auto max-w-6xl px-5 md:px-8">
-            <h2 id="examples-h" className="text-2xl font-bold md:text-3xl">
-              よくあるご相談の例
-            </h2>
-            <p className="mt-3 max-w-3xl text-ink-soft">
-              相談の場面を想定した例です。
-              <strong className="font-semibold text-ink">
-                実在のお客様の声や、導入実績ではありません。
-              </strong>
-            </p>
-            <ul className="mt-8 grid gap-6 md:grid-cols-3">
-              {consultExamples.map((e) => (
-                <li key={e.theme} className="border border-dashed border-ink-mute bg-paper p-7">
-                  <p className="inline-block border border-gold px-2 py-0.5 text-xs font-semibold text-gold">
-                    相談の例
-                  </p>
-                  <h3 className="mt-4 text-lg font-bold">{e.theme}</h3>
-                  <p className="mt-4 text-sm font-semibold text-gold">こんなご相談</p>
-                  <p className="mt-1 text-ink-soft">{e.ask}</p>
-                  <p className="mt-4 text-sm font-semibold text-gold">進め方の例</p>
-                  <p className="mt-1 text-ink-soft">{e.plan}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Consult />
 
         <section className="on-dark bg-night px-5 py-16 text-white md:px-8 md:py-24">
           <div className="mx-auto max-w-4xl">

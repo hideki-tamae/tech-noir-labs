@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Web3Stack from "@/components/site/Web3Stack";
 import AlexaCredit from "@/components/site/AlexaCredit";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -286,12 +287,13 @@ export default function Home() {
               <li className="hang">・新規事業・社内ツールの試作から公開まで</li>
               <li className="hang">・Webサイト、LP、予約・問い合わせ導線の実装</li>
               <li className="hang">・既存の仕組みとAIをつなぐ連携開発</li>
-              <li>・NFTなどWeb3の実装</li>
+              <li className="hang">・<a href="#web3" className="underline underline-offset-4">NFTなどWeb3の実装（下に詳しく）</a></li>
               <li className="hang">・公開後の保守と改善</li>
               <li className="hang">・公開前の安全点検（秘密情報・設定・部品の弱点）</li>
             </ul>
           </article>
         </div>
+        <Web3Stack />
         <p className="mt-8 text-sm text-ink-soft">
           <span className="font-semibold text-ink">そのほか：</span>
           企業向けのAI導入・開発相談、Kindle出版の伴走、執筆、講演、ワークショップも受け付けています。
