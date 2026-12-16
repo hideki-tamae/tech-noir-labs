@@ -220,8 +220,11 @@ const own: Item[] = [
   {
     name: "『AIエージェント設計論』",
     meta: "書籍（著者）",
-    body: "AIエージェントの設計の考え方をまとめた書籍。Amazonで出版し、実践編はZennで公開しています。",
-    image: { src: "/images/book-agent-v1.jpg", alt: "書籍『AIエージェント設計論』の表紙", width: 1280, height: 838 },
+    body: "AIエージェントの設計の考え方をまとめた書籍。Amazonで出版しています。続く『実践編 — 理論を、動くコードにする』はZennで公開。設計の考え方を、手を動かして確かめるための一冊です。",
+    image: { src: "/images/book-agent-v2.jpg", alt: "書籍『AIエージェント設計論』と『実践編』の表紙", width: 1280, height: 1140 },
+    links: [
+      { href: "https://zenn.dev/hideki_tamae/books/ai-agent-implementation-guide", label: "実践編をZennで見る" },
+    ],
   },
   {
     name: "ACEs×ヤングケアラーの記事",
