@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BookingCta } from "@/components/site/Cta";
-import { CONSULT_MINUTES } from "@/lib/site";
+import { BrandMark } from "@/components/site/BrandMark";
+import {
+  AILA_VIDEO_URL,
+  CONSULT_MINUTES,
+  NFT_SHOWCASE_URL,
+  PLANETARIUM_URL,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "実績｜実装してきたものと、その区分",
   description:
-    "Tech Noir Labsが実装・公開してきたものを、顧客の導入事例・自社プロダクト・試作品・構想モデルに分けて掲載します。",
+    "Tech Noir Labsが実装・公開してきたものを、顧客の導入事例・自社プロダクト・ハッカソン提出物・構想モデルに分けて掲載します。",
   alternates: { canonical: "/proof" },
   openGraph: { url: "/proof", title: "実績｜Tech Noir Labs" },
 };
@@ -15,6 +21,7 @@ export const metadata: Metadata = {
 type Item = {
   name: string;
   meta?: string;
+  logo?: "ethglobal" | "zenn" | "line";
   role?: string;
   body: string;
   link?: { href: string; label: string };
@@ -54,6 +61,10 @@ function Group({
           <ul className="mt-8 grid gap-6 md:grid-cols-2">
             {items.map((it) => (
               <li key={it.name} className="flex flex-col border border-line bg-paper p-7">
+                {(it.logo === "zenn" || it.logo === "line") && <BrandMark brand={it.logo} className="mb-4" />}
+                {it.logo === "ethglobal" && (
+                  <Image src="/images/ethglobal.png" alt="ETHGlobal" width={334} height={90} className="mb-4 h-9 w-auto self-start" />
+                )}
                 <h3 className="text-xl font-bold">{it.name}</h3>
                 {it.meta && <p className="mt-1 text-sm text-ink-mute">{it.meta}</p>}
                 <p className="mt-4 flex-1 text-ink-soft">{it.body}</p>
@@ -85,7 +96,29 @@ function Group({
 
 const own: Item[] = [
   {
+    name: "HAIS（命の家計簿）",
+    meta: "Hyper Asset Integrity System",
+    body: "声などから、見えにくい痛みや負担を記録できるデータにすることを目指す仕組みです。医療上の診断を行うものではありません。",
+  },
+  {
+    name: "SOLUNA",
+    meta: "Web3のケアトークン",
+    body: "経済的に評価されにくいケアの価値を、記録し、循環させることを目指しています。投資の勧誘ではありません。",
+  },
+  {
+    name: "NFT・デジタル作品",
+    meta: "Web3 / NFT",
+    body: "作品をNFTとして扱い、3D空間で展示する取り組みです。",
+    link: { href: NFT_SHOWCASE_URL, label: "YouTubeで展示を見る" },
+  },
+  {
+    name: "冬空の灯",
+    meta: "音楽アルバム",
+    body: "田前 秀樹の音楽アルバム（Touka no Akari）。",
+  },
+  {
     name: "LINE配信の自動化基盤",
+    logo: "line",
     meta: "Cloudflare Workers + D1",
     body: "OSSをベースに拡張した配信基盤。本番で稼働しています。",
   },
@@ -93,12 +126,13 @@ const own: Item[] = [
     name: "A.I.L.A. FIGHTERS",
     meta: "ブラウザで遊べる3D格闘ゲーム",
     body: "社会課題の象徴と戦い、倒すのではなく「浄化」する世界観のゲームです。",
+    link: { href: AILA_VIDEO_URL, label: "YouTubeで制作の様子を見る" },
   },
   {
     name: "PLANETARIUM",
     meta: "音楽アルバム（生成AIと協働）",
     body: "生成AIと協働してつくった音楽作品です。",
-    link: { href: "https://hideki-tamae.technoir-labs.net/planetarium/", label: "作品ページを見る" },
+    link: { href: PLANETARIUM_URL, label: "作品ページを見る" },
   },
   {
     name: "n8nによる業務自動化ワークフロー",
@@ -126,15 +160,15 @@ const own: Item[] = [
 const hack: Item[] = [
   {
     name: "ReleaseKey",
-    meta: "ETHGlobal Tokyo 2026（チーム出場）・GitHub公開",
-    body: "AIが準備し、公開は人が決める。AIと人の承認設計を形にした提出物です。",
-    link: { href: "https://github.com/hideki-tamae/releasekey", label: "GitHubで見る" },
+    meta: "ETHGlobal Tokyo 2026（チーム出場）",
+    logo: "ethglobal",
+    body: "AIが準備し、公開は人が決める。AIと人の承認設計を形にした提出物です。AmazonのイギリスとアメリカでAlexaを担当したエンジニア、Thomasと共に出場しました。",
   },
   {
     name: "Engawa（縁側）",
-    meta: "Next.js / Cloud Run・GitHub公開",
+    logo: "zenn",
+    meta: "Next.js / Cloud Run",
     body: "支援の「引き継ぎ」を扱うツール。ハッカソンに提出しました。",
-    link: { href: "https://github.com/hideki-tamae/engawa", label: "GitHubで見る" },
   },
 ];
 
@@ -153,11 +187,6 @@ const models: { name: string; goal: string; body: string }[] = [
     name: "Healthcare & Clinic",
     goal: "問診前の情報整理を支える",
     body: "個人情報の取り扱いを最小限にしたうえで、受付前の情報整理を支援する構成。",
-  },
-  {
-    name: "ケア可視化（SOLUNA / HAIS）",
-    goal: "見えにくいケアの価値を可視化する",
-    body: "これまで数字に表れにくかったケアを、データとして扱う仕組みの研究・構想です。",
   },
 ];
 
@@ -199,7 +228,7 @@ export default function ProofPage() {
             {[
               ["#customers", "顧客の導入事例"],
               ["#own", "自社プロダクト・公開プロジェクト"],
-              ["#hackathon", "試作品・ハッカソン提出物"],
+              ["#hackathon", "ハッカソン提出物"],
               ["#models", "仮説検証用の構想モデル"],
             ].map(([href, t]) => (
               <li key={href}>
@@ -231,8 +260,8 @@ export default function ProofPage() {
         <Group
           id="hackathon"
           mark="区分 C"
-          label="試作品・ハッカソン提出物"
-          note="限られた期間で試作し、提出・公開したもの。顧客への導入実績ではありません。"
+          label="ハッカソン提出物"
+          note="限られた期間でつくり、提出・公開したもの。顧客への導入実績ではありません。"
           items={hack}
         />
         <section id="models" aria-labelledby="models-h" className="border-t border-line py-14 md:py-20">
@@ -286,23 +315,6 @@ export default function ProofPage() {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        <section className="border-t border-line py-14 md:py-20" aria-labelledby="oss-h">
-          <div className="mx-auto max-w-6xl px-5 md:px-8">
-            <h2 id="oss-h" className="text-xl font-bold md:text-2xl">GitHubの公開開発</h2>
-            <p className="mt-4 max-w-3xl text-ink-soft">
-              2026年12月15日時点で、GitHubの公開リポジトリは32本、うちAI関連は6本です。
-              <a
-                href="https://github.com/hideki-tamae"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-1 font-semibold text-gold underline underline-offset-4"
-              >
-                GitHubを見る<span className="sr-only">（新しいタブ）</span>
-              </a>
-            </p>
           </div>
         </section>
 

@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
-import { GITHUB_URL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -54,7 +54,6 @@ const jsonLd = {
       alternateName: "Hideki Tamae",
       jobTitle: "AIエンジニア",
       worksFor: { "@id": `${SITE_URL}/#org` },
-      sameAs: [GITHUB_URL],
     },
   ],
 };

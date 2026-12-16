@@ -2,8 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Section from "@/components/site/Section";
+import TechStack from "@/components/site/TechStack";
 import { BookingCta, PageCta } from "@/components/site/Cta";
-import { AMAZON_AUTHOR_URL, CONSULT_MINUTES } from "@/lib/site";
+import { BrandMark } from "@/components/site/BrandMark";
+import {
+  AILA_VIDEO_URL,
+  AMAZON_AUTHOR_URL,
+  CONSULT_MINUTES,
+  NFT_SHOWCASE_URL,
+  PLANETARIUM_URL,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -45,7 +53,7 @@ const values = [
     no: "VALUE 03",
     title: "信頼を、成果につなげる。",
     body: "誇張せず、できたこと・できないことを正直に伝えます。",
-    proof: "実績ページでは、顧客事例・自社制作・試作・構想を分けて載せています。",
+    proof: "実績ページでは、顧客事例・自社制作・ハッカソン提出物・構想を分けて載せています。",
   },
 ];
 
@@ -179,13 +187,14 @@ export default function Home() {
               <li className="hang">・新規事業・社内ツールの試作から公開まで</li>
               <li className="hang">・Webサイト、LP、予約・問い合わせ導線の実装</li>
               <li className="hang">・既存の仕組みとAIをつなぐ連携開発</li>
+              <li>・NFTなどWeb3の実装</li>
               <li className="hang">・公開後の運用と改善</li>
             </ul>
           </article>
         </div>
         <p className="mt-8 text-sm text-ink-soft">
           <span className="font-semibold text-ink">そのほか：</span>
-          企業向けのAI導入・開発相談、Kindle出版の伴走、執筆、講演、ワークショップも受け付けています。主に使う技術：Next.js / TypeScript / Python / Cloudflare Workers / Supabase / n8n。
+          企業向けのAI導入・開発相談、Kindle出版の伴走、執筆、講演、ワークショップも受け付けています。
         </p>
       </Section>
 
@@ -199,44 +208,32 @@ export default function Home() {
         <div className="grid gap-6 md:grid-cols-3">
           <article className="flex flex-col border border-line bg-paper p-7">
             <p className="inline-block self-start border border-gold px-2 py-0.5 text-xs font-semibold text-gold">
-              試作・ハッカソン提出物
+              ハッカソン提出物
             </p>
+            <Image src="/images/ethglobal.png" alt="ETHGlobal" width={334} height={90} className="mt-5 h-9 w-auto self-start" />
             <h3 className="mt-4 text-xl font-bold">ReleaseKey</h3>
             <p className="mt-2 text-sm text-ink-mute">ETHGlobal Tokyo 2026（チーム出場）</p>
             <p className="mt-4 flex-1 text-ink-soft">
               AIは準備し、公開は人が決める。AIと人の承認設計を形にしたプロダクトです。
+              AmazonのイギリスとアメリカでAlexaを担当したエンジニア、Thomasと共に出場しました。
             </p>
-            <a
-              href="https://github.com/hideki-tamae/releasekey"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
-            >
-              GitHubで見る<span className="sr-only">（新しいタブ）</span>
-            </a>
           </article>
           <article className="flex flex-col border border-line bg-paper p-7">
             <p className="inline-block self-start border border-gold px-2 py-0.5 text-xs font-semibold text-gold">
-              試作・ハッカソン提出物
+              ハッカソン提出物
             </p>
+            <BrandMark brand="zenn" className="mt-5" />
             <h3 className="mt-4 text-xl font-bold">Engawa（縁側）</h3>
             <p className="mt-2 text-sm text-ink-mute">Next.js / Cloud Run</p>
             <p className="mt-4 flex-1 text-ink-soft">
-              支援の「引き継ぎ」を扱うツール。ハッカソンに提出し、GitHubで公開しています。
+              支援の「引き継ぎ」を扱うツール。ハッカソンに提出しました。
             </p>
-            <a
-              href="https://github.com/hideki-tamae/engawa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4"
-            >
-              GitHubで見る<span className="sr-only">（新しいタブ）</span>
-            </a>
           </article>
           <article className="flex flex-col border border-line bg-paper p-7">
             <p className="inline-block self-start border border-gold px-2 py-0.5 text-xs font-semibold text-gold">
               自社プロダクト・公開プロジェクト
             </p>
+            <BrandMark brand="line" className="mt-5" />
             <h3 className="mt-4 text-xl font-bold">LINE配信の自動化基盤</h3>
             <p className="mt-2 text-sm text-ink-mute">Cloudflare Workers + D1</p>
             <p className="mt-4 flex-1 text-ink-soft">
@@ -254,6 +251,105 @@ export default function Home() {
         </div>
       </Section>
 
+      {/* 技術スタック */}
+      <Section
+        id="stack"
+        tone="night"
+        eyebrow="TECH STACK"
+        title="使っている技術"
+        lead="課題に合わせて選びます。すべてを使うわけではありません。"
+      >
+        <TechStack />
+      </Section>
+
+      {/* 構想と作品 */}
+      <Section
+        id="ventures"
+        eyebrow="VENTURES & WORKS"
+        title="自社の構想と作品"
+      >
+        <div className="grid gap-6 md:grid-cols-3">
+          <article className="relative flex flex-col border border-line bg-paper p-6 transition-colors hover:border-gold">
+            <Image
+              src="/images/aila-fighters.jpg"
+              alt="A.I.L.A. FIGHTERSのタイトル画面"
+              width={900}
+              height={563}
+              sizes="(min-width: 768px) 320px, 100vw"
+              className="mb-5 aspect-[4/3] w-full bg-night object-cover"
+            />
+            <p className="text-xs font-semibold tracking-[0.2em] text-gold">BROWSER GAME</p>
+            <h3 className="mt-3 text-xl font-bold">A.I.L.A. FIGHTERS</h3>
+            <p className="mt-3 flex-1 text-ink-soft">ブラウザで遊べる3D格闘ゲーム。社会課題の象徴を、倒すのではなく「浄化」します。</p>
+            <a
+              href={AILA_VIDEO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4 after:absolute after:inset-0"
+            >
+              YouTubeで制作の様子を見る<span className="sr-only">（A.I.L.A. FIGHTERS・新しいタブ）</span>
+            </a>
+          </article>
+          <article className="relative flex flex-col border border-line bg-paper p-6 transition-colors hover:border-gold">
+            <Image
+              src="/images/planetarium.jpg"
+              alt="星空を指さす二人の後ろ姿"
+              width={900}
+              height={502}
+              sizes="(min-width: 768px) 320px, 100vw"
+              className="mb-5 aspect-[4/3] w-full bg-night object-cover"
+            />
+            <p className="text-xs font-semibold tracking-[0.2em] text-gold">MUSIC ALBUM</p>
+            <h3 className="mt-3 text-xl font-bold">PLANETARIUM</h3>
+            <p className="mt-3 flex-1 text-ink-soft">生成AIと協働してつくった音楽アルバムです。</p>
+            <a
+              href={PLANETARIUM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4 after:absolute after:inset-0"
+            >
+              作品ページを開く<span className="sr-only">（PLANETARIUM・新しいタブ）</span>
+            </a>
+          </article>
+          <article className="relative flex flex-col border border-line bg-paper p-6 transition-colors hover:border-gold">
+            <Image
+              src="/images/touka-no-akari.jpg"
+              alt="アルバム『冬空の灯』のジャケット。雪原に置かれた一つのランタン"
+              width={900}
+              height={900}
+              sizes="(min-width: 768px) 320px, 100vw"
+              className="mb-5 aspect-[4/3] w-full bg-night object-cover"
+            />
+            <p className="text-xs font-semibold tracking-[0.2em] text-gold">MUSIC ALBUM</p>
+            <h3 className="mt-3 text-xl font-bold">冬空の灯</h3>
+            <p className="mt-3 flex-1 text-ink-soft">田前 秀樹の音楽アルバム（Touka no Akari）。</p>
+          </article>
+          <article className="relative flex flex-col border border-line bg-paper p-6">
+            <p className="text-xs font-semibold tracking-[0.2em] text-gold">HYPER ASSET INTEGRITY SYSTEM</p>
+            <h3 className="mt-3 text-xl font-bold">HAIS（命の家計簿）</h3>
+            <p className="mt-3 flex-1 text-ink-soft">声などから、見えにくい痛みや負担を記録できるデータにすることを目指す仕組みです。医療上の診断を行うものではありません。</p>
+          </article>
+          <article className="relative flex flex-col border border-line bg-paper p-6">
+            <p className="text-xs font-semibold tracking-[0.2em] text-gold">WEB3 CARE TOKEN</p>
+            <h3 className="mt-3 text-xl font-bold">SOLUNA</h3>
+            <p className="mt-3 flex-1 text-ink-soft">経済的に評価されにくいケアの価値を、記録し、循環させることを目指すWeb3のケアトークンです。投資の勧誘ではありません。</p>
+          </article>
+          <article className="relative flex flex-col border border-line bg-paper p-6">
+            <p className="text-xs font-semibold tracking-[0.2em] text-gold">NFT</p>
+            <h3 className="mt-3 text-xl font-bold">NFT・デジタル作品</h3>
+            <p className="mt-3 flex-1 text-ink-soft">作品をNFTとして扱い、3D空間で展示する取り組みです。</p>
+            <a
+              href={NFT_SHOWCASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4 after:absolute after:inset-0"
+            >
+              YouTubeで展示を見る<span className="sr-only">（NFT・デジタル作品・新しいタブ）</span>
+            </a>
+          </article>
+        </div>
+      </Section>
+
       {/* 5. 信頼の根拠 */}
       <Section
         id="trust"
@@ -267,7 +363,7 @@ export default function Home() {
             <p className="text-3xl font-bold text-gold">13年</p>
             <p className="mt-2 text-sm text-ink-soft">Web開発・制作の経験</p>
           </li>
-          <li className="bg-cream p-6">
+          <li className="bg-cream p-6 lg:col-span-2">
             <p className="text-3xl font-bold text-gold">2019年12月</p>
             <p className="mt-2 text-sm text-ink-soft">株式会社Limelienを創業（2026年12月に退任）。現在は Tech Noir Labs として活動</p>
           </li>
@@ -299,10 +395,7 @@ export default function Home() {
           <li className="bg-cream p-6">
             <p className="text-3xl font-bold text-gold">2026年9月</p>
             <p className="mt-2 text-sm text-ink-soft">ETHGlobal Tokyo 2026 にチームで出場</p>
-          </li>
-          <li className="bg-cream p-6">
-            <p className="text-3xl font-bold text-gold">32本</p>
-            <p className="mt-2 text-sm text-ink-soft">GitHubの公開リポジトリ（2026年12月15日時点）</p>
+            <Image src="/images/ethglobal.png" alt="ETHGlobal" width={334} height={90} className="mt-3 h-7 w-auto" />
           </li>
           <li className="bg-cream p-6">
             <p className="text-3xl font-bold text-gold">2026年11月</p>

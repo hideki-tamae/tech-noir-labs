@@ -8,7 +8,6 @@ export const SITE_NAME = "Tech Noir Labs";
 export const BOOKING_URL = "https://calendly.com/tamatixyan/40min";
 export const CONSULT_MINUTES = 40;
 export const CONTACT_EMAIL = "tamae@technoir-labs.net";
-export const GITHUB_URL = "https://github.com/hideki-tamae";
 export const AMAZON_AUTHOR_URL =
   "https://www.amazon.co.jp/stores/author/B0H1876FGT";
 
@@ -18,3 +17,7 @@ export const NAV = [
   { href: "/company", label: "会社紹介" },
   { href: "/#contact", label: "相談する" },
 ] as const;
+
+export const AILA_VIDEO_URL = "https://youtu.be/lzjv7BSu9k4";
+export const PLANETARIUM_URL = "https://hideki-tamae.technoir-labs.net/planetarium/";
+export const NFT_SHOWCASE_URL = "https://youtu.be/tp2c6_kDuc4";

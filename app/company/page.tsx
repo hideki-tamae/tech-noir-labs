@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { BookingCta } from "@/components/site/Cta";
-import { AMAZON_AUTHOR_URL, CONSULT_MINUTES, CONTACT_EMAIL, GITHUB_URL } from "@/lib/site";
+import { AMAZON_AUTHOR_URL, CONSULT_MINUTES, CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "会社紹介｜考え方と、つくる人",
@@ -20,7 +20,7 @@ const values = [
 const timeline = [
   ["2019年12月", "株式会社Limelienを創業。"],
   ["2020年11月", "ソフトバンク ONE SHIP に加盟（株式会社Limelien）。"],
-  ["2026年9月", "ETHGlobal Tokyo 2026 にチームで出場（ReleaseKey）。"],
+  ["2026年9月", "ETHGlobal Tokyo 2026 にチームで出場（ReleaseKey）。AmazonのイギリスとアメリカでAlexaを担当したエンジニア、Thomasと共に。"],
   ["2026年11月", "「はじめての Claude Code 実演セミナー」で講師を担当。"],
   ["2026年12月", "株式会社Limelienを退任。Tech Noir Labs として活動。"],
 ];
@@ -122,9 +122,6 @@ export default function CompanyPage() {
               <a href={AMAZON_AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4">
                 Amazon著者ページ<span className="sr-only">（新しいタブ）</span>
               </a>
-              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4">
-                GitHub<span className="sr-only">（新しいタブ）</span>
-              </a>
             </p>
           </div>
         </div>
@@ -144,7 +141,7 @@ export default function CompanyPage() {
             </div>
             <div className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
               <dt className="text-sm font-semibold text-gold">事業内容</dt>
-              <dd className="text-ink-soft">AIエージェント・業務自動化の設計と実装／Webサービス・プロダクト開発／企業向けAI導入・開発相談／Kindle出版の伴走／執筆・講演・ワークショップ</dd>
+              <dd className="text-ink-soft">AIエージェント・業務自動化の設計と実装／Webサービス・プロダクト開発／NFTなどWeb3の実装／企業向けAI導入・開発相談／Kindle出版の伴走／執筆・講演・ワークショップ</dd>
             </div>
             <div className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
               <dt className="text-sm font-semibold text-gold">連絡先</dt>
