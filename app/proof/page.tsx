@@ -37,7 +37,7 @@ type Item = {
   flow?: FlowStep[];
   role?: string;
   body: string;
-  image?: { src: string; alt: string; width: number; height: number; note?: string };
+  image?: { src: string; alt: string; width: number; height: number; note?: string; href?: string; className?: string };
   links?: { href: string; label: string }[];
 };
 
@@ -77,14 +77,26 @@ function Group({
               <li key={it.name} className="flex flex-col border border-line bg-paper p-7">
                 {it.image && (
                   <figure className="mb-5">
-                    <Image
-                      src={it.image.src}
-                      alt={it.image.alt}
-                      width={it.image.width}
-                      height={it.image.height}
-                      sizes="(min-width: 768px) 500px, 100vw"
-                      className="w-full"
-                    />
+                    {(() => {
+                      const img = (
+                        <Image
+                          src={it.image.src}
+                          alt={it.image.alt}
+                          width={it.image.width}
+                          height={it.image.height}
+                          sizes={it.image.className ? "(min-width: 768px) 900px, 180vw" : "(min-width: 768px) 500px, 100vw"}
+                          className={`w-full ${it.image.className ?? ""}`}
+                        />
+                      );
+                      return it.image.href ? (
+                        <a href={it.image.href} target="_blank" rel="noopener noreferrer" className="block transition-opacity hover:opacity-90">
+                          {img}
+                          <span className="sr-only">（{it.name}の作品ページを新しいタブで開く）</span>
+                        </a>
+                      ) : (
+                        img
+                      );
+                    })()}
                     {it.image.note && <figcaption className="mt-2 text-xs text-ink-mute">{it.image.note}</figcaption>}
                   </figure>
                 )}
@@ -160,6 +172,13 @@ const own: Item[] = [
     ],
   },
   {
+    name: "LINE配信の自動化基盤",
+    logo: "line",
+    meta: "Cloudflare Workers + D1",
+    body: `OSSをベースに拡張した配信基盤。本番で稼働しています。${LINE_SUPPORT}`,
+    flow: LINE_FLOW,
+  },
+  {
     name: "冬空の灯",
     meta: "音楽アルバム",
     body: "田前 秀樹の音楽アルバム（Touka no Akari）。",
@@ -169,11 +188,21 @@ const own: Item[] = [
     ],
   },
   {
-    name: "LINE配信の自動化基盤",
-    logo: "line",
-    meta: "Cloudflare Workers + D1",
-    body: `OSSをベースに拡張した配信基盤。本番で稼働しています。${LINE_SUPPORT}`,
-    flow: LINE_FLOW,
+    name: "PLANETARIUM",
+    meta: "音楽アルバム（生成AIと協働）",
+    body: "生成AIと協働してつくった全14曲の音楽作品です。制作開始から約\u206077時間で全曲の配信用音源がそろい、作品ページは日本語版と英語版を公開しています。",
+    image: {
+      src: "/images/planetarium-dome.webp",
+      alt: "PLANETARIUMのイメージ。ドームの星空を指さす子どもと、手をつないで立つ大人",
+      width: 2752,
+      height: 1536,
+      href: PLANETARIUM_URL,
+      // 冬空の灯の正方形ジャケットと高さをそろえ、親子が入る位置で切り出して表示する
+      className: "aspect-square object-cover object-[90%_center]",
+    },
+    links: [
+      { href: PLANETARIUM_URL, label: "作品ページを見る" },
+    ],
   },
   {
     name: "A.I.L.A. FIGHTERS",
@@ -183,14 +212,6 @@ const own: Item[] = [
     links: [
       { href: GAME_DEMO_URL, label: "ブラウザで遊ぶ" },
       { href: AILA_VIDEO_URL, label: "YouTubeで制作の様子を見る" },
-    ],
-  },
-  {
-    name: "PLANETARIUM",
-    meta: "音楽アルバム（生成AIと協働）",
-    body: "生成AIと協働してつくった全14曲の音楽作品です。制作開始から約77時間で全曲の配信用音源がそろい、作品ページは日本語版と英語版を公開しています。",
-    links: [
-      { href: PLANETARIUM_URL, label: "作品ページを見る" },
     ],
   },
   {
