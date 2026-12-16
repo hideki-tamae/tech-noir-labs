@@ -22,6 +22,12 @@ export default function PrivacyPage() {
             </p>
           </section>
           <section>
+            <h2 className="text-xl font-bold text-ink">アクセスの計測</h2>
+            <p className="mt-3">
+              ページの閲覧数などを知るために、Vercel Web Analyticsを使っています。Cookieは使わず、個人を特定しない形で集計します。
+            </p>
+          </section>
+          <section>
             <h2 className="text-xl font-bold text-ink">メールでのご連絡</h2>
             <p className="mt-3">
               <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">{CONTACT_EMAIL}</a>

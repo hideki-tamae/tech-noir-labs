@@ -79,6 +79,17 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        {/* 閲覧数の計測（Vercel Web Analytics）。本番のビルドでだけ読み込む */}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <script
+              dangerouslySetInnerHTML={{
+                __html: "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};",
+              }}
+            />
+            <script defer src="/_vercel/insights/script.js" />
+          </>
+        )}
       </body>
     </html>
   );
