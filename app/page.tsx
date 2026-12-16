@@ -14,7 +14,6 @@ import MusicStores from "@/components/site/MusicStores";
 import SocialSymbols from "@/components/site/SocialSymbols";
 import OwnSystems from "@/components/site/OwnSystems";
 import {
-  AILA_VIDEO_URL,
   AMAZON_AUTHOR_URL,
   ENGAWA_URL,
   ACES_ARTICLE_URL,
@@ -448,12 +447,12 @@ export default function Home() {
             <h3 className="mt-3 text-xl font-bold">A.I.L.A. FIGHTERS</h3>
             <p className="mt-3 flex-1 text-ink-soft">ブラウザで遊べる3D格闘ゲーム。社会課題の象徴と向き合い、倒すのではなく解きほぐします。</p>
             <a
-              href={AILA_VIDEO_URL}
+              href={GAME_DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-gold underline underline-offset-4 after:absolute after:inset-0"
             >
-              YouTubeで制作の様子を見る<span className="sr-only">（A.I.L.A. FIGHTERS・新しいタブ）</span>
+              ブラウザで遊ぶ（英語版・PC向け）<span className="sr-only">（A.I.L.A. FIGHTERS・新しいタブ）</span>
             </a>
           </article>
           <article className="relative flex flex-col border border-line bg-paper p-6 transition-colors hover:border-gold">
@@ -627,7 +626,7 @@ export default function Home() {
             rel="noopener noreferrer"
             className="mt-4 inline-flex min-h-11 items-center bg-gold px-5 text-sm font-semibold text-white"
           >
-            ブラウザで遊ぶ<span className="sr-only">（A.I.L.A. FIGHTERS・新しいタブ）</span>
+            ブラウザで遊ぶ（英語版・PC向け）<span className="sr-only">（A.I.L.A. FIGHTERS・新しいタブ）</span>
           </a>
         </div>
       </Section>

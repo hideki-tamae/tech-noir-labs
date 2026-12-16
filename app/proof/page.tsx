@@ -194,7 +194,7 @@ const own: Item[] = [
     body: "社会課題の象徴と向き合い、倒すのではなく解きほぐしていく世界観のゲームです。",
     image: { src: "/images/social-symbols.jpg", alt: "A.I.L.A. FIGHTERSに登場する、社会課題の象徴12体", width: 1600, height: 900 },
     links: [
-      { href: GAME_DEMO_URL, label: "ブラウザで遊ぶ" },
+      { href: GAME_DEMO_URL, label: "ブラウザで遊ぶ（英語版・PC向け）" },
       { href: AILA_VIDEO_URL, label: "YouTubeで制作の様子を見る" },
     ],
   },

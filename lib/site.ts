@@ -29,7 +29,7 @@ export const JSBS_AWARD_URL =
   "https://academy.borderless-japan.com/news/socialbusiness-finalpitch/";
 export const NOTE_URL = "https://note.com/clean_minnow118";
 
-export const GAME_DEMO_URL = "https://reverse-demo.pages.dev/";
+export const GAME_DEMO_URL = "https://aila-fighters-en-k7q3.pages.dev/";
 export const TOUKA_URL = "https://touka-lp.vercel.app/";
 export const SOLUNA_URL = "https://soluna-lp.vercel.app/";
 export const SOLUNA_CLAIM_URL = "https://soluna-lp.vercel.app/tester-claim";
