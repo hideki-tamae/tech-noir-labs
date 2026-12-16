@@ -67,6 +67,25 @@ export default function Story() {
             <span className="ph">ありました。</span>
           </p>
           <p>
+            <span className="ph">私が</span>
+            <span className="ph">30歳のとき、</span>
+            <span className="ph">母を</span>
+            <span className="ph">自死で</span>
+            <span className="ph">亡くしました。</span>
+          </p>
+          <p>
+            <span className="ph">人生で</span>
+            <span className="ph">いちばん</span>
+            <span className="ph">大切な人を、</span>
+            <span className="ph">助けることが</span>
+            <span className="ph">できなかった。</span>
+            <span className="ph">その後悔と</span>
+            <span className="ph">無念は、</span>
+            <span className="ph">今も</span>
+            <span className="ph">私の中に</span>
+            <span className="ph">あります。</span>
+          </p>
+          <p>
             <span className="ph">私自身、</span>
             <span className="ph">ACEs（逆境的</span>
             <span className="ph">小児期体験）の</span>
