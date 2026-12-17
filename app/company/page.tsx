@@ -3,6 +3,7 @@ import AlexaCredit from "@/components/site/AlexaCredit";
 import Image from "next/image";
 import { BookingCta } from "@/components/site/Cta";
 import Story from "@/components/site/Story";
+import { ValueList, Vision } from "@/components/site/Mvv";
 import { AMAZON_AUTHOR_URL, CONSULT_MINUTES, CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,12 +13,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/company" },
   openGraph: { url: "/company", title: "会社紹介｜Tech Noir Labs" },
 };
-
-const values = [
-  ["VALUE 01", "定義して、任せる。", "目的・材料・完了条件を明確にしてからAIに任せる。"],
-  ["VALUE 02", "確かめて、責任を持つ。", "事実と推測を分け、重要な判断は人が行う。"],
-  ["VALUE 03", "信頼を、成果につなげる。", "できたこと・できないことを正直に伝え、改善を続ける。"],
-];
 
 const timeline: [string, React.ReactNode][] = [
   ["2019年12月", "株式会社Limelien（資本金500万円・資本準備金2,000万円）を創業。"],
@@ -57,15 +52,13 @@ export default function CompanyPage() {
     <>
       <section className="on-dark bg-night px-5 py-16 text-white md:px-8 md:py-24">
         <div className="mx-auto max-w-6xl">
-          <p className="text-xs font-semibold tracking-[0.3em] text-gold-bright">ABOUT</p>
-          <h1 className="mt-4 text-3xl font-bold md:text-5xl">
+          <p className="text-xs font-semibold tracking-[0.3em] text-gold-bright">MISSION</p>
+          <h1 className="mt-5 text-[clamp(1.6rem,6.4vw,2.25rem)] font-bold leading-[1.5] md:text-5xl md:leading-[1.45]">
             <span className="ph">AIと共に、</span>
             <span className="ph">人の優しさと挑戦が</span>
             <span className="ph">報われる社会をつくる。</span>
           </h1>
-          <p className="mt-6 max-w-3xl text-white/85 md:text-lg">
-            Vision：一人ひとりがAIのチームを率い、人にしかできない仕事に力を注げる世界。
-          </p>
+          <Vision className="mt-12" />
         </div>
       </section>
 
@@ -75,15 +68,9 @@ export default function CompanyPage() {
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-semibold tracking-[0.3em] text-gold">VALUE</p>
           <h2 id="val-h" className="mt-4 text-2xl font-bold md:text-3xl">私たちが大切にする3つ</h2>
-          <ol className="mt-10 grid gap-6 md:grid-cols-3">
-            {values.map(([no, t, d]) => (
-              <li key={no} className="border border-line bg-cream p-7">
-                <p className="text-xs font-semibold tracking-[0.25em] text-gold">{no}</p>
-                <h3 className="mt-3 text-xl font-bold">{t}</h3>
-                <p className="mt-3 text-ink-soft">{d}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-10">
+            <ValueList tone="paper" />
+          </div>
         </div>
       </section>
 

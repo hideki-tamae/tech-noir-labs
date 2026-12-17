@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Web3Stack from "@/components/site/Web3Stack";
 import Autonomy from "@/components/site/Autonomy";
+import { ValueList, Vision } from "@/components/site/Mvv";
 import Offers from "@/components/site/Offers";
 import AlexaCredit from "@/components/site/AlexaCredit";
 import Link from "next/link";
@@ -90,30 +91,6 @@ const security = [
   { icon: "code" as const, t: "つくるとき", d: "守る仕組みを、最初から組み込みます。", items: ["ログインと、見られる範囲の権限", "入力値の確認", "パスワードや鍵をコードに書かない"] },
   { icon: "lock" as const, t: "公開する前", d: "漏れる入口がないかを点検します。", items: ["秘密情報の混入", "公開設定（HTTPSなど）の穴", "使っている部品の既知の弱点"] },
   { icon: "refresh" as const, t: "公開したあと", d: "新しい弱点に、気づき続けます。", items: ["部品の更新と弱点情報の確認", "使わなくなった権限やアカウントの整理", "直す順番の見直し"] },
-];
-
-const values = [
-  {
-    no: "VALUE 01",
-    icon: "pen" as const,
-    title: "定義して、任せる。",
-    body: "目的・材料・完了条件を言葉にしてから、AIに渡します。",
-    proof: "相談の最初に、この3つを一緒に書き出します。",
-  },
-  {
-    no: "VALUE 02",
-    icon: "check" as const,
-    title: "確かめて、責任を持つ。",
-    body: "事実と推測を分けて読み、大事な操作は人が承認します。",
-    proof: "ReleaseKeyは「AIが準備し、公開は人が決める」設計です。",
-  },
-  {
-    no: "VALUE 03",
-    icon: "team" as const,
-    title: "信頼を、成果につなげる。",
-    body: "誇張せず、できたこと・できないことを正直に伝えます。",
-    proof: "実績ページでは、顧客事例・自社制作・ハッカソン提出物・構想を分けて載せています。",
-  },
 ];
 
 const steps = [
@@ -864,9 +841,14 @@ export default function Home() {
             <p className="text-sm font-semibold tracking-[0.15em] text-gold">
               AIエンジニア ／ 起業家 ／ Artist
             </p>
-            <p className="mt-4 max-w-2xl text-ink-soft md:text-lg">
-              AIエージェントの設計・実装が専門です。AIが自分で動き続ける仕組み（ハーネス／ループ）まで落とし込み、人が確かめられる形で渡します。企画・設計・開発・制作・マーケティングまで、分野をまたいで実装できることが強みです。
-            </p>
+            <div className="mt-4 max-w-2xl space-y-4 leading-[2] text-ink-soft md:text-lg md:leading-[2]">
+              <p>AIエージェントの設計・実装を専門としています。AIが自律的に動き続ける仕組み（ハーネス／ループ）まで設計し、人が適切に確認・制御できる形で実装します。</p>
+              <p>
+                <span className="ph">企画・設計・開発・制作・</span>
+                <span className="ph">マーケティング。</span>
+                複数の専門領域を横断し、それぞれの知見を統合して、構想を具体的な価値へと変えることを強みとしています。
+              </p>
+            </div>
             <p className="mt-6">
               <Link
                 href="/company"
@@ -883,25 +865,19 @@ export default function Home() {
       <Section
         id="philosophy"
         tone="night"
-        eyebrow="MISSION / VISION / VALUE"
-        title="AIと共に、人の優しさと挑戦が報われる社会をつくる。"
-        lead="一人ひとりがAIのチームを率い、人にしかできない仕事に力を注げる世界を目指しています。"
+        eyebrow="MISSION"
+        title={
+          <>
+            <span className="ph">AIと共に、</span>
+            <span className="ph">人の優しさと挑戦が</span>
+            <span className="ph">報われる社会をつくる。</span>
+          </>
+        }
       >
-        <ol className="grid gap-6 md:grid-cols-3">
-          {values.map((v) => (
-            <li key={v.no} className="border border-white/20 bg-night-2 p-7">
-              <Icon name={v.icon} className="mb-3 h-8 w-8 text-gold-bright" />
-              <p className="text-xs font-semibold tracking-[0.25em] text-gold-bright">
-                {v.no}
-              </p>
-              <h3 className="mt-4 text-xl font-bold">{v.title}</h3>
-              <p className="mt-4 text-white/85">{v.body}</p>
-              <p className="mt-5 border-t border-white/15 pt-4 text-sm text-white/70">
-                {v.proof}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <Vision />
+        <div className="mt-16 md:mt-20">
+          <ValueList tone="night" />
+        </div>
       </Section>
 
       {/* 8. 支援の進め方 */}
