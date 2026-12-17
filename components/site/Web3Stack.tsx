@@ -47,6 +47,14 @@ export default function Web3Stack() {
         </p>
         <div className="mt-10">
           <Web3Visual />
+          <ol className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-white/75 md:text-sm" aria-label="映像で表しているブロックチェーンの仕組み">
+            {["取引をブロックに入れる", "ネットワークで検証する", "前のブロックにつなぐ", "複数の拠点で共有する", "IDと所有権を証明する"].map((s, i) => (
+              <li key={s}>
+                <span className="mr-1.5 font-semibold text-[#8fb8ff]">{i + 1}</span>
+                {s}
+              </li>
+            ))}
+          </ol>
         </div>
         <ol className="mt-4 grid gap-px border border-white/15 bg-white/15 md:grid-cols-2">
           {areas.map((a) => (

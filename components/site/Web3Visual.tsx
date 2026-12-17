@@ -16,7 +16,7 @@ export default function Web3Visual() {
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        setSrc("/Videos/web3-trust-v1.mp4");
+        setSrc("/Videos/web3-chain-v2.mp4");
         io.disconnect();
       },
       { rootMargin: "300px" },
@@ -37,7 +37,7 @@ export default function Web3Visual() {
   };
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden border border-white/15 md:aspect-[21/9]">
+    <div className="relative aspect-video w-full overflow-hidden border border-white/15">
       <video
         ref={ref}
         src={src}
@@ -45,7 +45,7 @@ export default function Web3Visual() {
         loop
         playsInline
         preload="none"
-        poster="/images/web3-trust.jpg"
+        poster="/images/web3-chain-v2.jpg"
         aria-hidden="true"
         tabIndex={-1}
         onPlay={() => setPlaying(true)}

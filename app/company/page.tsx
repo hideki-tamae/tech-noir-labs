@@ -22,21 +22,34 @@ const values = [
 const timeline: [string, React.ReactNode][] = [
   ["2019年12月", "株式会社Limelien（資本金500万円・資本準備金2,000万円）を創業。"],
   ["2020年11月", "ソフトバンク ONE SHIP に加盟（株式会社Limelien）。"],
-  ["2026年9月", <>ETHGlobal Tokyo 2026 にチームで出場（ReleaseKey）。<AlexaCredit end="共に。" /></>],
-  ["2026年11月", "「はじめての Claude Code 実演セミナー」で講師を担当。"],
+  [
+    "2026年9月",
+    <>
+      <span className="block font-semibold text-ink">ETHGlobal Tokyo 2026</span>
+      <span className="block">チーム「ReleaseKey」として出場。</span>
+      <span className="block">
+        <AlexaCredit end="共に参加。" />
+      </span>
+    </>,
+  ],
+  ["2026年11月", "「はじめての Claude Code 実演セミナー」（オンライン・11月30日）で講師を担当。"],
   ["2026年12月", "株式会社Limelienを退任。Tech Noir Labs として活動。"],
 ];
 
-const record = [
-  ["著書", "9冊を出版（2026年12月時点）。『AIエージェント設計論』ほか。Amazonで出版し、実践編はZennで公開。"],
-  ["刊行", "初版『Re-Verse Civilization』は日本・米国・中国・スペインの4か国で刊行。"],
-  ["参加", "2026年9月 ETHGlobal Tokyo 2026 にチームで出場（ReleaseKey）。"],
-  ["講師", "2026年11月30日「はじめての Claude Code 実演セミナー」（オンライン）。"],
-  ["講演", "複業先生で、高校生に向けて講演。講演先は熊本市立必由館高等学校ほか。"],
-  ["発信", "Qiita・Zenn・noteで、AIエージェントの設計や考え方を公開。"],
+/* 創業者の主な実績。時系列の説明は「これまでの歩み」に置き、ここでは繰り返さない。 */
+const achievements: [string, string[]][] = [
+  ["著書", ["9冊を出版（2026年12月時点）。", "『AIエージェント設計論』ほか。", "Amazonで出版し、実践編はZennで公開。"]],
+  ["発信", ["Qiita・Zenn・noteで発信"]],
+  ["出場", ["ETHGlobal Tokyo 2026 出場"]],
+  ["音楽", ["音楽配信の累計再生 70,768回", "（2026年12月時点・22の国と地域）"]],
+];
+
+/* 時期を示さずに載せているもの。 */
+const others: [string, string][] = [
   ["受賞", "第2回ジャパンソーシャルビジネスサミット 審査員特別賞。"],
+  ["講演", "複業先生で、高校生に向けて講演。講演先は熊本市立必由館高等学校ほか。"],
+  ["刊行", "初版『Re-Verse Civilization』は日本・米国・中国・スペインの4か国で刊行。"],
   ["掲載", "NEO HILLS JAPAN。"],
-  ["音楽", "配信作品は世界22の国と地域で再生。累計の音楽配信再生数は70,768回（2026年12月時点）。"],
 ];
 
 export default function CompanyPage() {
@@ -86,30 +99,23 @@ export default function CompanyPage() {
           <div>
             <p className="text-xs font-semibold tracking-[0.3em] text-gold">FOUNDER</p>
             <h2 id="who-h" className="mt-3 text-2xl font-bold md:text-3xl">
-              田前 秀樹 <span className="text-base font-normal text-ink-mute">Hideki Tamae</span>
+              <span className="ph">開発者：</span>
+              <span className="ph">田前 秀樹</span>
             </h2>
             <p className="mt-2 text-sm font-semibold text-gold">AIエンジニア ／ 起業家 ／ Artist</p>
-            <p className="mt-5 max-w-2xl text-ink-soft md:text-lg">
-              AIエージェント×フルスタック開発で、業務自動化・Webサービス・新規事業を、企画から実装・検証まで一貫して支援しています。専門は、AIエージェントの設計と実装。AIが自分で動き続ける仕組み（ハーネス／ループ）まで落とし込みます。
-            </p>
-            <dl className="mt-8 divide-y divide-line border-y border-line">
-              {record.map(([k, v]) => (
+            <h3 className="mt-8 text-lg font-bold">実績・活動</h3>
+            <dl className="mt-4 divide-y divide-line border-y border-line">
+              {achievements.map(([k, lines]) => (
                 <div key={k} className="grid gap-1 py-4 sm:grid-cols-[6rem_1fr]">
                   <dt className="text-sm font-semibold text-gold">{k}</dt>
-                  <dd className="text-ink-soft">{v}</dd>
+                  <dd className="text-ink-soft">
+                    {lines.map((line) => (
+                      <span key={line} className="block">{line}</span>
+                    ))}
+                  </dd>
                 </div>
               ))}
             </dl>
-            <h3 className="mt-10 text-lg font-bold">これまでの歩み</h3>
-            <ol className="mt-4 divide-y divide-line border-y border-line">
-              {timeline.map(([k, v]) => (
-                <li key={k} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
-                  <span className="text-sm font-semibold text-gold">{k}</span>
-                  <span className="text-ink-soft">{v}</span>
-                </li>
-              ))}
-            </ol>
-            <Image src="/images/oneship.png" alt="ソフトバンク ONE SHIP ビジネスパートナー" width={900} height={469} className="mt-8 h-16 w-auto" />
             <p className="mt-6 flex flex-wrap gap-x-6 text-sm">
               <a href={AMAZON_AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4">
                 Amazon著者ページ<span className="sr-only">（新しいタブ）</span>
@@ -119,7 +125,32 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      <section className="bg-paper px-5 py-16 md:px-8 md:py-20" aria-labelledby="entity-h">
+      <section className="bg-paper px-5 py-16 md:px-8 md:py-24" aria-labelledby="history-h">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-xs font-semibold tracking-[0.3em] text-gold">HISTORY</p>
+          <h2 id="history-h" className="mt-4 text-2xl font-bold md:text-3xl">これまでの歩み</h2>
+          <ol className="mt-8 divide-y divide-line border-y border-line">
+            {timeline.map(([k, v]) => (
+              <li key={k} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
+                <span className="text-sm font-semibold text-gold">{k}</span>
+                <span className="text-ink-soft">{v}</span>
+              </li>
+            ))}
+          </ol>
+          <h3 className="mt-12 text-lg font-bold">受賞・講演・掲載</h3>
+          <dl className="mt-4 divide-y divide-line border-y border-line">
+            {others.map(([k, v]) => (
+              <div key={k} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
+                <dt className="text-sm font-semibold text-gold">{k}</dt>
+                <dd className="text-ink-soft">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <Image src="/images/oneship.png" alt="ソフトバンク ONE SHIP ビジネスパートナー" width={900} height={469} className="mt-8 h-16 w-auto" />
+        </div>
+      </section>
+
+      <section className="bg-cream px-5 py-16 md:px-8 md:py-20" aria-labelledby="entity-h">
         <div className="mx-auto max-w-3xl">
           <h2 id="entity-h" className="text-xl font-bold md:text-2xl">事業者情報</h2>
           <dl className="mt-6 divide-y divide-line border-y border-line">

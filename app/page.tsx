@@ -867,11 +867,6 @@ export default function Home() {
             <p className="mt-4 max-w-2xl text-ink-soft md:text-lg">
               AIエージェントの設計・実装が専門です。AIが自分で動き続ける仕組み（ハーネス／ループ）まで落とし込み、人が確かめられる形で渡します。企画・設計・開発・制作・マーケティングまで、分野をまたいで実装できることが強みです。
             </p>
-            <ul className="mt-5 flex flex-wrap gap-2 text-sm" aria-label="公開している実績">
-              {["著書9冊（2026年12月時点）", "Qiita・Zenn・noteで発信", "ETHGlobal Tokyo 2026 出場", "音楽配信の累計再生 70,768回（2026年12月時点）"].map((f) => (
-                <li key={f} className="border border-line bg-paper px-3 py-1">{f}</li>
-              ))}
-            </ul>
             <p className="mt-6">
               <Link
                 href="/company"
