@@ -1,35 +1,74 @@
-/* Web3の対応範囲。実装・検証済みと、開発中・R&Dを分けて載せる。 */
-const done: [string, string][] = [
-  ["スマートコントラクト / トークン設計", "Solidity / ERC-20（ケアトークン等）・ERC-721（NFT）"],
-  ["分散型アプリ（dApps）開発", "ウォレット連携（RainbowKit / wagmi / viem）、署名ベースのトークン受取機構"],
-  ["本人確認・ID基盤", "World IDによる人間証明、ENS連携、パスキー対応ウォレット（JAW.id）"],
-  ["稼働検証", "テストネット（Sepolia）にて動作確認済み"],
+import Web3Visual from "./Web3Visual";
+
+/* Web3の対応範囲。実装・テストネット検証・開発中・研究対象を区別して載せる。 */
+const areas = [
+  {
+    no: "01",
+    name: "SMART CONTRACTS",
+    status: ["実装済み", "テストネットで検証"],
+    tech: "Solidity / ERC-20 / ERC-721",
+    body: "トークン設計、スマートコントラクト、NFTの実装。",
+  },
+  {
+    no: "02",
+    name: "DECENTRALIZED APPLICATIONS",
+    status: ["実装済み"],
+    tech: "WalletConnect / RainbowKit / wagmi / viem",
+    body: "ウォレット連携、署名、分散型アプリケーションの開発。",
+  },
+  {
+    no: "03",
+    name: "DIGITAL IDENTITY",
+    status: ["実装済み", "テストネットで検証"],
+    tech: "World ID / ENS / Passkey Wallet",
+    body: "人間であることの証明、ID連携、本人確認を支える技術。",
+  },
+  {
+    no: "04",
+    name: "BLOCKCHAIN R&D",
+    status: ["開発中", "研究対象"],
+    tech: "IPFS / DID / VC / ZKP / DAO / DeFi / Layer 2",
+    body: "分散型ストレージへの保存（IPFS）は開発中です。分散型ID、ゼロ知識証明、DAOなどは研究対象です。",
+  },
 ];
 
 export default function Web3Stack() {
   return (
-    <div id="web3" className="mt-8 scroll-mt-24 border border-ink bg-cream p-6 md:p-10">
-      <h3 className="text-xl font-bold md:text-2xl">
-        <span className="ph">Web3・</span>
-        <span className="ph">ブロックチェーン</span>
-        <span className="ph">実装</span>
-      </h3>
-      <p className="mt-3 max-w-3xl text-ink-soft">
-        改ざんできないデータ管理や、感謝・貢献を価値に変えるトークンエコノミー、プライバシーを守った本人確認など、「信頼を仕組みで担保する」ための分散型システムを設計・実装しています。
-      </p>
-      <p className="mt-6 text-sm font-semibold text-gold">実装・検証済みの技術</p>
-      <dl className="mt-3 grid gap-4 md:grid-cols-2">
-        {done.map(([term, detail]) => (
-          <div key={term} className="border border-line bg-paper p-5">
-            <dt className="font-bold">{term}</dt>
-            <dd className="mt-2 text-sm text-ink-soft">{detail}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-6 text-sm font-semibold text-gold">開発中・R&amp;D領域</p>
-      <p className="mt-2 text-sm text-ink-soft">
-        IPFSによる分散型ストレージ保存、DID/VC（分散型ID・検証可能な証明）、ゼロ知識証明（ZKP）、DAO・DeFi・Layer&nbsp;2設計
-      </p>
-    </div>
+    <section id="web3" aria-labelledby="web3-h" className="on-dark bg-[#050810] px-5 py-20 text-white md:px-8 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-xs font-semibold tracking-[0.3em] text-[#8fb8ff]">THE TRUST INFRASTRUCTURE OF TOMORROW</p>
+        <h2 id="web3-h" className="mt-4 text-2xl font-bold md:text-4xl">
+          <span className="ph">Web3・</span>
+          <span className="ph">ブロックチェーン</span>
+          <span className="ph">実装</span>
+        </h2>
+        <p className="mt-6 max-w-3xl text-white/80 md:text-lg">
+          改ざんできないデータ管理や、感謝・貢献を価値に変えるトークンエコノミー、プライバシーを守った本人確認など、「信頼を仕組みで担保する」ための分散型システムを設計・実装しています。
+        </p>
+        <div className="mt-10">
+          <Web3Visual />
+        </div>
+        <ol className="mt-4 grid gap-px border border-white/15 bg-white/15 md:grid-cols-2">
+          {areas.map((a) => (
+            <li key={a.no} className="bg-[#0a1020] p-6 md:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-[#8fb8ff]">{a.no}</p>
+                <ul className="flex gap-2 text-xs" aria-label="状態">
+                  {a.status.map((s) => (
+                    <li key={s} className="border border-white/30 px-2 py-0.5 text-white/80">{s}</li>
+                  ))}
+                </ul>
+              </div>
+              <h3 className="mt-3 text-base font-bold tracking-[0.12em] md:text-lg">{a.name}</h3>
+              <p className="mt-2 text-sm font-semibold text-white/90">{a.tech}</p>
+              <p className="mt-2 text-sm text-white/70">{a.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 text-xs text-white/60">
+          検証は、テストネット（Sepolia）で行っています。本番のネットワークでの稼働ではありません。
+        </p>
+      </div>
+    </section>
   );
 }

@@ -2,7 +2,7 @@
 export default function Story() {
   return (
     <section id="story" className="bg-cream px-6 py-20 md:px-8 md:py-28" aria-labelledby="why-h">
-      <article className="mx-auto max-w-[40rem]">
+      <article className="mx-auto max-w-[45rem]">
         <p className="text-xs font-semibold tracking-[0.3em] text-gold">STORY</p>
         <h2 id="why-h" className="mt-5 border-l-4 border-gold pl-5 text-[1.5rem] font-bold leading-[1.7] md:text-[2rem]">
           <span className="block">人の意思は揺らぐ。</span>
@@ -11,7 +11,10 @@ export default function Story() {
           <span className="ph">ケアのインフラを</span>
           <span className="ph">つくる。</span>
         </h2>
-        <div className="mt-12 space-y-8 text-base leading-[2] text-ink-soft md:mt-14 md:space-y-10 md:text-[1.0625rem]">
+        <section aria-labelledby="ch1-h" className="mt-16 md:mt-20">
+          <p className="text-xs font-semibold tracking-[0.3em] text-gold">CHAPTER 01</p>
+          <h3 id="ch1-h" className="mt-2 border-b border-line pb-3 text-xl font-bold md:text-2xl">原点</h3>
+          <div className="mt-8 space-y-7 text-[1.0625rem] leading-[2] text-ink md:text-[1.125rem]">
           <p>
             <span className="ph">私は</span>
             <span className="ph">約20年に</span>
@@ -67,6 +70,12 @@ export default function Story() {
             <span className="ph">社会課題が</span>
             <span className="ph">ありました。</span>
           </p>
+          </div>
+        </section>
+        <section aria-labelledby="ch2-h" className="mt-16 md:mt-20">
+          <p className="text-xs font-semibold tracking-[0.3em] text-gold">CHAPTER 02</p>
+          <h3 id="ch2-h" className="mt-2 border-b border-line pb-3 text-xl font-bold md:text-2xl">喪失と気づき</h3>
+          <div className="mt-8 space-y-7 text-[1.0625rem] leading-[2] text-ink md:text-[1.125rem]">
           <p>
             <span className="ph">30歳のとき、</span>
             <span className="ph">母を</span>
@@ -75,7 +84,7 @@ export default function Story() {
             <span className="ph">経験を</span>
             <span className="ph">しました。</span>
           </p>
-          <p>
+          <p className="border-l-4 border-gold pl-5 font-semibold">
             <span className="ph">人生で</span>
             <span className="ph">いちばん</span>
             <span className="ph">大切な人を、</span>
@@ -116,6 +125,12 @@ export default function Story() {
             <span className="ph">創業を</span>
             <span className="ph">決意しました。</span>
           </p>
+          </div>
+        </section>
+        <section aria-labelledby="ch3-h" className="mt-16 md:mt-20">
+          <p className="text-xs font-semibold tracking-[0.3em] text-gold">CHAPTER 03</p>
+          <h3 id="ch3-h" className="mt-2 border-b border-line pb-3 text-xl font-bold md:text-2xl">現場での経験</h3>
+          <div className="mt-8 space-y-7 text-[1.0625rem] leading-[2] text-ink md:text-[1.125rem]">
           <p>
             <span className="ph">その後、</span>
             <span className="ph">IT分野での</span>
@@ -171,8 +186,12 @@ export default function Story() {
             <span className="ph">限界が</span>
             <span className="ph">あります。</span>
           </p>
-        </div>
-        <blockquote className="my-14 border-l-4 border-gold pl-5 text-[1.375rem] font-bold leading-[1.9] md:my-16 md:text-[1.75rem]">
+          </div>
+        </section>
+        <section aria-labelledby="ch4-h" className="mt-16 md:mt-20">
+          <p className="text-xs font-semibold tracking-[0.3em] text-gold">CHAPTER 04</p>
+          <h3 id="ch4-h" className="mt-2 border-b border-line pb-3 text-xl font-bold md:text-2xl">創業の決意</h3>
+        <blockquote className="my-10 border-y border-gold py-10 text-center text-[1.375rem] font-bold leading-[1.9] md:my-12 md:py-12 md:text-[1.875rem]">
           <p>
             <span className="block">
               <span className="ph">「人の意思は</span>
@@ -184,7 +203,7 @@ export default function Story() {
             </span>
           </p>
         </blockquote>
-        <div className="space-y-8 text-base leading-[2] text-ink-soft md:space-y-10 md:text-[1.0625rem]">
+          <div className="space-y-7 text-[1.0625rem] leading-[2] text-ink md:text-[1.125rem]">
           <p>
             <span className="ph">私たちは、</span>
             <span className="ph">人間の</span>
@@ -225,7 +244,8 @@ export default function Story() {
             <span className="ph">創業の</span>
             <span className="ph">原点です。</span>
           </p>
-        </div>
+          </div>
+        </section>
       </article>
     </section>
   );

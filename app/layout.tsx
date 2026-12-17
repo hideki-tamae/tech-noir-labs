@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "Tech Noir Labs｜AIエージェントを、現場で使える仕組みに。",
     description,
   },
-  twitter: { card: "summary", title: "Tech Noir Labs", description },
+  twitter: { card: "summary_large_image", title: "Tech Noir Labs", description },
 };
 
 export const viewport: Viewport = {

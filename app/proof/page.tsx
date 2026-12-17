@@ -34,6 +34,8 @@ export const metadata: Metadata = {
 
 type Item = {
   name: string;
+  cats: string[];
+  status: string;
   meta?: string;
   logo?: "ethglobal" | "zenn" | "line" | "hubspot" | "n8n";
   flow?: FlowStep[];
@@ -109,6 +111,12 @@ function Group({
                 )}
                 <h3 className="text-xl font-bold">{it.name}</h3>
                 {it.meta && <p className="mt-1 text-sm text-ink-mute">{it.meta}</p>}
+                <ul className="mt-3 flex flex-wrap gap-2 text-xs" aria-label="分類と状態">
+                  {it.cats.map((c) => (
+                    <li key={c} className="border border-line bg-cream px-2 py-0.5">{c}</li>
+                  ))}
+                  <li className="border border-gold px-2 py-0.5 font-semibold text-gold">{it.status}</li>
+                </ul>
                 <p className="mt-4 flex-1 text-ink-soft">{it.body}</p>
                 {it.role && (
                   <p className="mt-4 border-t border-line pt-3 text-sm">
@@ -145,6 +153,8 @@ function Group({
 const own: Item[] = [
   {
     name: "HAIS（命の家計簿）",
+    cats: ["Webアプリケーション"],
+    status: "紹介ページを公開・画面は検証用データ",
     meta: "Hyper Asset Integrity System",
     body: "声などから、見えにくい痛みや負担を記録できるデータにすることを目指す仕組みです。医療上の診断を行うものではありません。",
     image: { src: "/images/hais-dashboard.jpg", alt: "HAISの組織向け画面。検証用のサンプルデータを表示", width: 1200, height: 631, note: "画面の数字は、すべて検証用のサンプルデータです。" },
@@ -155,6 +165,8 @@ const own: Item[] = [
   },
   {
     name: "SOLUNA",
+    cats: ["Web3・ブロックチェーン"],
+    status: "テスター向けに公開",
     meta: "Web3のケアトークン",
     body: "経済的に評価されにくいケアの価値を、記録し、循環させることを目指しています。投資の勧誘ではありません。",
     image: { src: "/images/soluna.jpg", alt: "SOLUNAの紹介ページの画面", width: 1200, height: 800 },
@@ -165,6 +177,8 @@ const own: Item[] = [
   },
   {
     name: "NFT・デジタル作品",
+    cats: ["Web3・ブロックチェーン", "音楽・クリエイティブ"],
+    status: "公開中",
     meta: "Web3 / NFT",
     body: "作品をNFTとして扱い、3D空間で展示する取り組みです。",
     image: { src: "/images/nft-works.jpg", alt: "PROJECT: Re-VERSEのNFT作品4点", width: 900, height: 900 },
@@ -175,6 +189,8 @@ const own: Item[] = [
   },
   {
     name: "LINE配信の自動化基盤",
+    cats: ["AIエージェント・自動化"],
+    status: "本番稼働",
     logo: "line",
     meta: "Cloudflare Workers + D1",
     body: `OSSをベースに拡張した配信基盤。本番で稼働しています。${LINE_SUPPORT}`,
@@ -182,6 +198,8 @@ const own: Item[] = [
   },
   {
     name: "冬空の灯／PLANETARIUM",
+    cats: ["音楽・クリエイティブ"],
+    status: "公開中",
     meta: "音楽アルバム",
     body: "田前 秀樹の音楽アルバム2作品です。『冬空の灯』（Touka no Akari）と、生成AIと協働してつくった全14曲の『PLANETARIUM』。PLANETARIUMは、制作開始から約\u206077時間で全曲の配信用音源がそろい、作品ページは日本語版と英語版を公開しています。",
     image: { src: "/images/albums-pair.jpg", alt: "アルバム『冬空の灯』のジャケットと、PLANETARIUMのイメージ", width: 1280, height: 1000 },
@@ -192,6 +210,8 @@ const own: Item[] = [
   },
   {
     name: "A.I.L.A. FIGHTERS",
+    cats: ["ゲーム・デジタルIP"],
+    status: "デモを公開中",
     meta: "ブラウザで遊べる3D格闘ゲーム",
     body: "社会課題の象徴と向き合い、倒すのではなく解きほぐしていく世界観のゲームです。",
     image: { src: "/images/social-symbols.jpg", alt: "A.I.L.A. FIGHTERSに登場する、社会課題の象徴12体", width: 1600, height: 900 },
@@ -202,6 +222,8 @@ const own: Item[] = [
   },
   {
     name: "n8nによる業務自動化ワークフロー",
+    cats: ["AIエージェント・自動化"],
+    status: "自社の業務で運用",
     meta: "n8n",
     logo: "n8n",
     flow: N8N_FLOW,
@@ -209,6 +231,8 @@ const own: Item[] = [
   },
   {
     name: "HubSpot 名刺フォローアップ自動化",
+    cats: ["AIエージェント・自動化"],
+    status: "自社の業務で運用",
     logo: "hubspot",
     flow: HUBSPOT_FLOW,
     meta: "稼働中・自社業務で使用",
@@ -217,6 +241,8 @@ const own: Item[] = [
   },
   {
     name: "心の重り偏差値マップ",
+    cats: ["Webアプリケーション"],
+    status: "公開中",
     meta: "Webアプリ｜見えない重荷を可視化する",
     body: "これまで背負ってきた重さを、質問に答えて地図のように眺めるWebアプリです（無料・約3分）。医療上の診断ではありません。",
     image: { src: "/images/omori-app-v1.jpg", alt: "心の重り偏差値マップのイメージ。等高線の地図の上に置かれた金色のバーベル", width: 1280, height: 838 },
@@ -226,6 +252,8 @@ const own: Item[] = [
   },
   {
     name: "『AIエージェント設計論』",
+    cats: ["書籍・記事"],
+    status: "出版済み",
     meta: "書籍（著者）",
     body: "AIエージェントの設計の考え方をまとめた書籍。Amazonで出版しています。続く『実践編 — 理論を、動くコードにする』はZennで公開。設計の考え方を、手を動かして確かめるための一冊です。",
     image: { src: "/images/book-agent-v2.jpg", alt: "書籍『AIエージェント設計論』と『実践編』の表紙", width: 1280, height: 1140 },
@@ -235,6 +263,8 @@ const own: Item[] = [
   },
   {
     name: "ACEs×ヤングケアラーの記事",
+    cats: ["書籍・記事"],
+    status: "公開中",
     meta: "当事者として執筆",
     body: "「ACEs ヤングケアラー」のGoogle検索で、検索結果の先頭に表示されています（AIによる概要を除く。2026年12月16日時点）。",
     image: { src: "/images/aces-search.jpg", alt: "「ACEs ヤングケアラー」の検索結果。AIによる概要の下の先頭に、田前秀樹のnote記事が表示されている", width: 1000, height: 1154, note: "2026年12月16日の検索画面。順位は、時期や環境で変わります。" },
@@ -247,12 +277,16 @@ const own: Item[] = [
 const hack: Item[] = [
   {
     name: "ReleaseKey",
+    cats: ["AIエージェント・自動化", "Web3・ブロックチェーン"],
+    status: "ハッカソン提出・テストネットで検証",
     meta: "ETHGlobal Tokyo 2026（チーム出場）",
     logo: "ethglobal",
     body: <>AIが準備し、公開は人が決める。AIと人の承認設計を形にした提出物です。<AlexaCredit end="共に出場しました。" />提出後も改良を続け、契約16件・サーバー92件の自動テストに合格しています（2026年12月16日に確認）。</>,
   },
   {
     name: "Engawa（縁側）",
+    cats: ["AIエージェント・自動化", "Webアプリケーション"],
+    status: "ハッカソン提出",
     logo: "zenn",
     meta: "Next.js / Cloud Run",
     body: "支援の「引き継ぎ」を扱うツール。第5回 Agentic AI Hackathon with Google Cloud に提出しました。窓口ごとに何度も同じ説明をする手間を省き、行政、病院、支援者、お客様の問題解決を速くすることを目指しています。AIの振る舞いを確かめる評価40件と、自動テスト132件に合格しています（2026年12月17日に確認）。",

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Web3Stack from "@/components/site/Web3Stack";
+import Autonomy from "@/components/site/Autonomy";
+import Offers from "@/components/site/Offers";
 import AlexaCredit from "@/components/site/AlexaCredit";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -137,7 +139,7 @@ export default function Home() {
             <span className="ph">現場で使える仕組みに。</span>
           </h1>
           <p className="mt-8 max-w-2xl text-base text-white/85 md:text-xl md:leading-9">
-            業務の整理から設計・実装・検証まで。AIに任せる仕事を見極め、人が確かめながら使い続けられる仕組みをつくります。
+            業務の整理から設計・実装・検証まで。AIにどこまで任せ、どこで人が確かめるかを設計し、使い続けられる仕組みをつくります。
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <BookingCta>{CONSULT_MINUTES}分で導入余地を相談する（無料）</BookingCta>
@@ -146,7 +148,8 @@ export default function Home() {
           <p className="mt-6 text-sm text-white/70">
             <span className="ph">構想を実装し、</span>
             <span className="ph">成果へ。</span>
-            <span className="ph">― 田前 秀樹 / Tech Noir Labs</span>
+            <span className="ph">― 田前 秀樹</span>
+            <span className="ph">（AIエンジニア・起業家・Artist）</span>
           </p>
 
           <dl className="mt-14 grid gap-px overflow-hidden border border-white/15 bg-white/15 md:mt-20 md:grid-cols-3">
@@ -291,12 +294,15 @@ export default function Home() {
             </ul>
           </article>
         </div>
-        <Web3Stack />
         <p className="mt-8 text-sm text-ink-soft">
           <span className="font-semibold text-ink">そのほか：</span>
           企業向けのAI導入・開発相談、Kindle出版の伴走、執筆、講演、ワークショップも受け付けています。
         </p>
       </Section>
+
+      <Autonomy />
+
+      <Web3Stack />
 
       {/* 情報漏えいへの備え */}
       <Section
@@ -859,8 +865,13 @@ export default function Home() {
               AIエンジニア ／ 起業家 ／ Artist
             </p>
             <p className="mt-4 max-w-2xl text-ink-soft md:text-lg">
-              AIエージェントの設計・実装が専門です。AIが自分で動き続ける仕組み（ハーネス／ループ）まで落とし込み、人が確かめられる形で渡します。企画から実装・検証まで、一貫して担当します。
+              AIエージェントの設計・実装が専門です。AIが自分で動き続ける仕組み（ハーネス／ループ）まで落とし込み、人が確かめられる形で渡します。企画・設計・開発・制作・マーケティングまで、分野をまたいで実装できることが強みです。
             </p>
+            <ul className="mt-5 flex flex-wrap gap-2 text-sm" aria-label="公開している実績">
+              {["著書9冊（2026年12月時点）", "Qiita・Zenn・noteで発信", "ETHGlobal Tokyo 2026 出場", "音楽配信の累計再生 70,768回（2026年12月時点）"].map((f) => (
+                <li key={f} className="border border-line bg-paper px-3 py-1">{f}</li>
+              ))}
+            </ul>
             <p className="mt-6">
               <Link
                 href="/company"
@@ -924,6 +935,8 @@ export default function Home() {
           ))}
         </ol>
       </Section>
+
+      <Offers />
 
       {/* 9. 最後の相談CTA */}
       <section
