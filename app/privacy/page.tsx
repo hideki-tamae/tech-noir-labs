@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-xl font-bold text-ink">埋め込みの動画（YouTube）</h2>
             <p className="mt-3">
-              会社紹介ページの「TEDの講演を再生する」「予告編を再生する」を押すと、YouTube（Google LLC）で再生します。TEDのロゴと予告編の表紙の画像は、会社紹介ページで表示するときに、YouTube（Google）の画像サーバーから読み込みます。
+              会社紹介ページの「TEDの講演を再生する」「予告編を再生する」を押すと、YouTube（Google LLC）で再生します。TEDの講演は、押してすぐ再生できるように、会社紹介ページで講演の枠が近づいた時点でYouTubeの再生画面を読み込みます。TEDのロゴと予告編の表紙の画像も、YouTube（Google）の画像サーバーから読み込みます。
             </p>
             <p className="mt-3">
               再生には、YouTubeのプライバシー強化モードを使います。再生後の取り扱いは、Googleのプライバシーポリシーに従います。
