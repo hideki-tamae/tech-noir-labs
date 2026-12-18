@@ -4,6 +4,7 @@ import { useState } from "react";
 
 /* 外部の講演動画。押すまではYouTubeに接続せず、押したときだけ、その場で再生する。 */
 const ID = "95ovIJ3dsNk";
+const START = 1; // 再生を始める位置（秒）
 
 export default function TalkVideo() {
   const [play, setPlay] = useState(false);
@@ -21,7 +22,7 @@ export default function TalkVideo() {
       <div className="relative mt-3 aspect-video w-full overflow-hidden bg-night">
         {play ? (
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref=ja&hl=ja`}
+            src={`https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&start=${START}&rel=0&cc_load_policy=1&cc_lang_pref=ja&hl=ja`}
             title="How childhood trauma affects health across a lifetime | Nadine Burke Harris | TED"
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -44,7 +45,7 @@ export default function TalkVideo() {
       </div>
       <p className="mt-2 text-xs leading-[1.8] text-ink-mute">
         再生すると、YouTubeに接続します。
-        <a href={`https://youtu.be/${ID}`} target="_blank" rel="noopener noreferrer" className="ml-1 font-semibold text-gold underline underline-offset-4">
+        <a href={`https://youtu.be/${ID}?t=${START}`} target="_blank" rel="noopener noreferrer" className="ml-1 font-semibold text-gold underline underline-offset-4">
           YouTubeで見る<span className="sr-only">（新しいタブで開きます）</span>
         </a>
       </p>
