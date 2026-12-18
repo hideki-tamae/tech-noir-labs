@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { preconnect } from "react-dom";
 
-/* 外部の講演動画。押すまではYouTubeに接続せず、押したときだけ、その場で再生する。 */
+/* 外部の講演動画。動画は押したときだけ、その場で再生する。 */
 const ID = "95ovIJ3dsNk";
+const LOGO = "https://yt3.googleusercontent.com/ytc/AIdro_koIFcCOrvh0KThLNOiazAIDu6hcs8bjkGNwe1f6A_OYm8=s900-c-k-c0x00ffffff-no-rj";
 const START = 6; // 再生を始める位置（秒）
 
 export default function TalkVideo() {
@@ -39,21 +40,30 @@ export default function TalkVideo() {
           onPointerDown={() => preconnect("https://www.youtube-nocookie.com")}
           data-no-wbr
           aria-label="TEDの講演（ナディン・バーク・ハリス氏）を再生する"
-          className="group relative mt-3 flex aspect-video w-full flex-col items-center justify-center gap-3 overflow-hidden bg-night bg-[radial-gradient(ellipse_at_50%_30%,rgba(255,255,255,0.14),transparent_68%)] text-white md:gap-6"
+          className="group mt-3 block w-full bg-night text-white"
         >
-          {/* TEDのロゴは使わず、当サイトの書体で名前を大きく示す。 */}
-          <span aria-hidden="true" className="pl-[0.18em] font-serif text-[clamp(3.75rem,17vw,9rem)] font-bold leading-none tracking-[0.18em]">TED</span>
-          <span aria-hidden="true" className="h-px w-12 bg-gold-bright md:w-16" />
-          <span className="flex items-center gap-3">
-            <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-gold-bright text-night transition-transform group-hover:scale-110 md:size-14">
-              <svg viewBox="0 0 24 24" className="ml-0.5 size-5 md:size-6" fill="currentColor"><path d="M7 4v16l13-8z" /></svg>
+          {/* TED公式チャンネルのロゴ画像。複製せず、YouTubeから直接読み込む。 */}
+          <span className="flex aspect-video w-full items-center justify-center bg-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={LOGO}
+              alt="TED"
+              width={900}
+              height={900}
+              referrerPolicy="no-referrer"
+              className="h-[78%] w-auto rounded-full"
+            />
+          </span>
+          <span className="flex min-h-14 items-center justify-center gap-3 py-3 group-hover:bg-white/10">
+            <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-gold-bright text-night">
+              <svg viewBox="0 0 24 24" className="ml-0.5 size-4" fill="currentColor"><path d="M7 4v16l13-8z" /></svg>
             </span>
-            <span className="text-sm font-semibold md:text-base">講演を再生する</span>
+            <span className="text-sm font-semibold">TEDの講演を再生する</span>
           </span>
         </button>
       )}
       <p className="mt-2 text-xs leading-[1.8] text-ink-mute">
-        再生すると、YouTubeに接続します。
+        <span className="inline-block">ロゴの画像は、YouTubeから読み込んでいます。</span>
         <a href={`https://youtu.be/${ID}?t=${START}`} target="_blank" rel="noopener noreferrer" className="ml-1 inline-block font-semibold text-gold underline underline-offset-4">
           YouTubeで見る<span className="sr-only">（新しいタブで開きます）</span>
         </a>
