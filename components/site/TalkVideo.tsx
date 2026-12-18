@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-/* 外部の講演動画。押すまではYouTubeに接続せず、押したときだけ、その場で再生する。 */
+/* 外部の講演動画。動画は押したときだけ、その場で再生する。 */
 const ID = "95ovIJ3dsNk";
 const START = 5; // 再生を始める位置（秒）
 
@@ -19,8 +19,8 @@ export default function TalkVideo() {
         </p>
         <p className="mt-1 text-sm leading-[1.8] text-ink-soft">小児科医ナディン・バーク・ハリス氏の講演です（英語・日本語字幕あり、約16分）。</p>
       </figcaption>
-      <div className="relative mt-3 aspect-video w-full overflow-hidden bg-night">
-        {play ? (
+      {play ? (
+        <div className="relative mt-3 aspect-video w-full overflow-hidden bg-night">
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${ID}?autoplay=1&start=${START}&rel=0&cc_load_policy=1&cc_lang_pref=ja&hl=ja`}
             title="How childhood trauma affects health across a lifetime | Nadine Burke Harris | TED"
@@ -29,23 +29,37 @@ export default function TalkVideo() {
             allowFullScreen
             className="absolute inset-0 h-full w-full border-0"
           />
-        ) : (
-          <button
-            type="button"
-            onClick={() => setPlay(true)}
-            data-no-wbr
-            className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white hover:bg-white/5"
-          >
-            <span aria-hidden="true" className="flex size-16 items-center justify-center rounded-full bg-gold-bright text-night">
-              <svg viewBox="0 0 24 24" className="ml-1 size-7" fill="currentColor"><path d="M7 4v16l13-8z" /></svg>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlay(true)}
+          data-no-wbr
+          aria-label="TEDの講演（ナディン・バーク・ハリス氏）を再生する"
+          className="group mt-3 block w-full bg-night text-white"
+        >
+          {/* 表紙はTEDが公開している講演のもの。複製せず、YouTubeから直接読み込む。 */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`https://i.ytimg.com/vi/${ID}/maxresdefault.jpg`}
+            alt="TEDの舞台で話すナディン・バーク・ハリス氏。"
+            width={1280}
+            height={720}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            className="block h-auto w-full"
+          />
+          <span className="flex min-h-14 items-center justify-center gap-3 py-3 group-hover:bg-white/10">
+            <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-gold-bright text-night">
+              <svg viewBox="0 0 24 24" className="ml-0.5 size-4" fill="currentColor"><path d="M7 4v16l13-8z" /></svg>
             </span>
-            <span className="text-sm font-semibold">講演を再生する</span>
-          </button>
-        )}
-      </div>
+            <span className="text-sm font-semibold">TEDの講演を再生する</span>
+          </span>
+        </button>
+      )}
       <p className="mt-2 text-xs leading-[1.8] text-ink-mute">
-        再生すると、YouTubeに接続します。
-        <a href={`https://youtu.be/${ID}?t=${START}`} target="_blank" rel="noopener noreferrer" className="ml-1 font-semibold text-gold underline underline-offset-4">
+        <span className="inline-block">表紙の画像は、YouTubeから読み込んでいます。</span>
+        <a href={`https://youtu.be/${ID}?t=${START}`} target="_blank" rel="noopener noreferrer" className="ml-1 inline-block font-semibold text-gold underline underline-offset-4">
           YouTubeで見る<span className="sr-only">（新しいタブで開きます）</span>
         </a>
       </p>
