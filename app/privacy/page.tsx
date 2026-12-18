@@ -39,6 +39,15 @@ export default function PrivacyPage() {
             </p>
           </section>
           <section>
+            <h2 className="text-xl font-bold text-ink">埋め込みの動画（YouTube）</h2>
+            <p className="mt-3">
+              会社紹介ページの「講演を再生する」「予告編を再生する」を押したときだけ、YouTube（Google LLC）に接続します。押すまでは、接続しません。
+            </p>
+            <p className="mt-3">
+              再生には、YouTubeのプライバシー強化モードを使います。再生後の取り扱いは、Googleのプライバシーポリシーに従います。
+            </p>
+          </section>
+          <section>
             <h2 className="text-xl font-bold text-ink">メールでのご連絡</h2>
             <p className="mt-3">
               <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">{CONTACT_EMAIL}</a>
