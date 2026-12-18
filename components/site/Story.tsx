@@ -1,3 +1,5 @@
+import TalkVideo from "./TalkVideo";
+
 /* 創業ストーリー。文章は本人の原文のまま。span は折り返してよい位置。 */
 export default function Story() {
   return (
@@ -125,6 +127,7 @@ export default function Story() {
             <span className="ph">創業を</span>
             <span className="ph">決意しました。</span>
           </p>
+          <TalkVideo />
           </div>
         </section>
         <section aria-labelledby="ch3-h" className="mt-16 md:mt-20">
