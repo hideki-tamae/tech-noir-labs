@@ -48,6 +48,13 @@ body {
   word-break: keep-all;
   overflow-wrap: anywhere;
   line-break: strict;
+  /* Safari の古い版でも、行頭の句読点・閉じ括弧をぶら下げて収める */
+  hanging-punctuation: allow-end;
+}
+
+/* 文節ごとの折り返し（<wbr>）が入ったあとは、語の途中で切れないよう禁則をそろえる */
+wbr {
+  word-break: normal;
 }
 
 @supports (word-break: auto-phrase) {
@@ -107,4 +114,50 @@ dd {
 .hang {
   padding-left: 1em;
   text-indent: -1em;
+}
+
+/* 印刷用の業務整理シート（/resources/ai-delegation-worksheet）。ほかのページの印刷には影響しない。 */
+@page worksheet {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+.ws-page {
+  page: worksheet;
+}
+
+@media print {
+  body:has(.ws-page) {
+    background: #fff;
+    color: #000;
+  }
+  body:has(.ws-page) > a,
+  body:has(.ws-page) > header,
+  body:has(.ws-page) > footer {
+    display: none !important;
+  }
+  .ws-page {
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  body:has(.ws-page) main {
+    padding-top: 0;
+  }
+  .ws-page .no-print {
+    display: none !important;
+  }
+  .ws-page .ws-sheet {
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 10pt;
+    line-height: 1.55;
+  }
+  .ws-page .ws-sheet * {
+    color: #000 !important;
+    background: transparent !important;
+  }
+  .ws-page .ws-block {
+    break-inside: avoid;
+  }
 }

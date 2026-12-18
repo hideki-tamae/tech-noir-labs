@@ -3,6 +3,7 @@ import Web3Stack from "@/components/site/Web3Stack";
 import Autonomy from "@/components/site/Autonomy";
 import { ValueList, Vision } from "@/components/site/Mvv";
 import Offers from "@/components/site/Offers";
+import { STEPS } from "@/lib/process";
 import AlexaCredit from "@/components/site/AlexaCredit";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -91,14 +92,6 @@ const security = [
   { icon: "code" as const, t: "つくるとき", d: "守る仕組みを、最初から組み込みます。", items: ["ログインと、見られる範囲の権限", "入力値の確認", "パスワードや鍵をコードに書かない"] },
   { icon: "lock" as const, t: "公開する前", d: "漏れる入口がないかを点検します。", items: ["秘密情報の混入", "公開設定（HTTPSなど）の穴", "使っている部品の既知の弱点"] },
   { icon: "refresh" as const, t: "公開したあと", d: "新しい弱点に、気づき続けます。", items: ["部品の更新と弱点情報の確認", "使わなくなった権限やアカウントの整理", "直す順番の見直し"] },
-];
-
-const steps = [
-  { icon: "chat" as const, t: "相談", d: `${CONSULT_MINUTES}分の対話で、困りごとと目的を聞きます。` },
-  { icon: "search" as const, t: "課題整理", d: "任せる仕事・確かめる仕事・人が決める仕事に分けます。" },
-  { icon: "pen" as const, t: "設計・試作", d: "小さく動くものを作り、実際の業務で試せる形にします。" },
-  { icon: "check" as const, t: "実装・確認", d: "つくった結果を、人が確かめられる手順とあわせて仕上げます。" },
-  { icon: "refresh" as const, t: "運用・改善", d: "使い続けた結果を見て、直すところを直します。" },
 ];
 
 export default function Home() {
@@ -247,6 +240,7 @@ export default function Home() {
               <li className="hang">・人の承認ポイントと、確認手順の組み込み</li>
               <li className="hang">・稼働後の検証と改善</li>
             </ul>
+            <p className="mt-6"><Link href="/services/ai-agent-automation" className="inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4">支援内容・進め方・費用の決まり方を見る<span className="sr-only">（AIエージェント・業務自動化）</span></Link></p>
           </article>
           <article className="border border-ink bg-cream p-8 md:p-10">
             <Image
@@ -269,11 +263,15 @@ export default function Home() {
               <li className="hang">・公開後の保守と改善</li>
               <li className="hang">・公開前の安全点検（秘密情報・設定・部品の弱点）</li>
             </ul>
+            <p className="mt-6"><Link href="/services/web-product-development" className="inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4">支援内容・進め方・費用の決まり方を見る<span className="sr-only">（Webサービス・プロダクト開発）</span></Link></p>
           </article>
         </div>
         <p className="mt-8 text-sm text-ink-soft">
           <span className="font-semibold text-ink">そのほか：</span>
           企業向けのAI導入・開発相談、Kindle出版の伴走、執筆、講演、ワークショップも受け付けています。
+        </p>
+        <p className="mt-4 text-sm">
+          <Link href="/resources" className="inline-flex min-h-11 items-center font-semibold text-gold underline underline-offset-4">無料の診断・整理シート・実装例をまとめたリソースを見る</Link>
         </p>
       </Section>
 
@@ -843,11 +841,7 @@ export default function Home() {
             </p>
             <div className="mt-4 max-w-2xl space-y-4 leading-[2] text-ink-soft md:text-lg md:leading-[2]">
               <p>AIエージェントの設計・実装を専門としています。AIが自律的に動き続ける仕組み（ハーネス／ループ）まで設計し、人が適切に確認・制御できる形で実装します。</p>
-              <p>
-                <span className="ph">企画・設計・開発・制作・</span>
-                <span className="ph">マーケティング。</span>
-                複数の専門領域を横断し、それぞれの知見を統合して、構想を具体的な価値へと変えることを強みとしています。
-              </p>
+              <p>企画・設計・開発・制作・マーケティングまで複数の専門領域を横断し、それぞれの知見を統合して、構想を具体的な価値へと変えることを強みとしています。</p>
             </div>
             <p className="mt-6">
               <Link
@@ -896,7 +890,7 @@ export default function Home() {
               className="mb-8 aspect-[16/9] w-full bg-night object-cover md:aspect-[12/5]"
             />
         <ol className="grid gap-4 md:grid-cols-5">
-          {steps.map((s, i) => (
+          {STEPS.map((s, i) => (
             <li key={s.t} className="border border-line bg-paper p-6">
               <Icon name={s.icon} className="mb-3 h-8 w-8 text-gold" />
               <p className="text-sm font-semibold text-gold">STEP {i + 1}</p>

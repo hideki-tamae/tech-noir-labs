@@ -13,6 +13,7 @@ export const AMAZON_AUTHOR_URL =
 
 export const NAV = [
   { href: "/#solutions", label: "サービス" },
+  { href: "/resources", label: "リソース" },
   { href: "/proof", label: "実績" },
   { href: "/company", label: "会社紹介" },
   { href: "/#contact", label: "相談する" },
@@ -40,4 +41,8 @@ export const NFT_COLLECTION_URL =
 export const NFT_GALLERY_URL =
   "https://oncyber.io/spaces/0DCUetEBicRPi0fem1WM?coords=-2.07x2.85x5.14x1.58";
 export const ACES_ARTICLE_URL = "https://note.com/clean_minnow118/n/nc9fedcddefa4";
+export const AI_DELEGATION_URL = "https://tnl-ai-delegation.vercel.app/";
+export const QIITA_URL = "https://qiita.com/Hideki_Tamae";
+export const ZENN_URL = "https://zenn.dev/hideki_tamae";
+export const ZENN_BOOK_URL = "https://zenn.dev/hideki_tamae/books/ai-agent-implementation-guide";
 export const OMORI_URL = "https://omori-hensachi.vercel.app";

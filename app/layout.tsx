@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import PhraseBreaks from "@/components/site/PhraseBreaks";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { GA_SNIPPET } from "@/lib/ga";
 
@@ -80,6 +81,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <PhraseBreaks />
         {/* 閲覧とリンクのクリックの計測（Google アナリティクス 4） */}
         {process.env.NODE_ENV === "production" && <script dangerouslySetInnerHTML={{ __html: GA_SNIPPET }} />}
         {/* 閲覧数の計測（Vercel Web Analytics）。本番のビルドでだけ読み込む */}
