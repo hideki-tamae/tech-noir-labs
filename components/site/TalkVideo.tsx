@@ -4,7 +4,7 @@ import { useState } from "react";
 
 /* 外部の講演動画。押すまではYouTubeに接続せず、押したときだけ、その場で再生する。 */
 const ID = "95ovIJ3dsNk";
-const START = 1; // 再生を始める位置（秒）
+const START = 5; // 再生を始める位置（秒）
 
 export default function TalkVideo() {
   const [play, setPlay] = useState(false);

@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-xl font-bold text-ink">埋め込みの動画（YouTube）</h2>
             <p className="mt-3">
-              会社紹介ページの「講演を再生する」「予告編を再生する」を押したときだけ、YouTube（Google LLC）に接続します。押すまでは、接続しません。
+              会社紹介ページの「講演を再生する」「予告編を再生する」を押すと、YouTube（Google LLC）で再生します。講演の動画は、押すまで接続しません。予告編の表紙画像は、会社紹介ページで表示するときに、YouTubeの画像サーバーから読み込みます。
             </p>
             <p className="mt-3">
               再生には、YouTubeのプライバシー強化モードを使います。再生後の取り扱いは、Googleのプライバシーポリシーに従います。
