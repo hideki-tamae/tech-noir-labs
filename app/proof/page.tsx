@@ -180,7 +180,7 @@ const own: Item[] = [
     cats: ["Web3・ブロックチェーン", "音楽・クリエイティブ"],
     status: "公開中",
     meta: "Web3 / NFT",
-    body: "作品をNFTとして扱い、3D空間で展示する取り組みです。",
+    body: "江戸から約400年続く日本の伝統文化・浮世絵。当時の最新技術である木版画で、時代の空気や流行を広く世に届けた大衆芸術です。その美意識に着想を得た作品をNFTとして再構築し、国境や時代を超えて3D空間で体験・展示する新たな取り組みです。",
     image: { src: "/images/nft-works.jpg", alt: "PROJECT: Re-VERSEのNFT作品4点", width: 900, height: 900 },
     links: [
       { href: NFT_COLLECTION_URL, label: "OpenSeaで作品を見る" },
