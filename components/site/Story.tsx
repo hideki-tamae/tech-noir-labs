@@ -135,7 +135,7 @@ export default function Story() {
           <h3 id="ch3-h" className="mt-2 border-b border-line pb-3 text-xl font-bold md:text-2xl">現場での経験</h3>
           <div className="mt-8 space-y-7 text-[1.0625rem] leading-[2] text-ink md:text-[1.125rem]">
           <p>
-            <span className="ph">その後、</span>
+            <span className="ph">13年の</span>
             <span className="ph">IT分野での</span>
             <span className="ph">経験に加え、</span>
             <span className="ph">医療機器、</span>
