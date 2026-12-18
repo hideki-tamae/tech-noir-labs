@@ -6,7 +6,7 @@ import { preconnect } from "react-dom";
 /* 外部の講演動画。動画は押したときだけ、その場で再生する。 */
 const ID = "95ovIJ3dsNk";
 const LOGO = "https://yt3.googleusercontent.com/ytc/AIdro_koIFcCOrvh0KThLNOiazAIDu6hcs8bjkGNwe1f6A_OYm8=s900-c-k-c0x00ffffff-no-rj";
-const START = 6; // 再生を始める位置（秒）
+const START = 5; // 再生を始める位置（秒）。TEDのロゴは約5〜8.5秒に映る。
 
 export default function TalkVideo() {
   const [play, setPlay] = useState(false);
