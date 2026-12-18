@@ -1,12 +1,12 @@
 /**
  * サイト全体で使う確認済みの定数。
- * 相談時間は Calendly の予約枠（https://calendly.com/tamatixyan/40min）の実設定に合わせている。
+ * 相談時間は Calendly の予約枠の実設定も30分に合わせること（URLの 40min は予約ページの名前で、時間の指定ではない）。
  * 15分枠を新設した場合は、BOOKING_URL と CONSULT_MINUTES だけを差し替えればよい。
  */
 export const SITE_URL = "https://www.technoir-labs.net";
 export const SITE_NAME = "Tech Noir Labs";
 export const BOOKING_URL = "https://calendly.com/tamatixyan/40min";
-export const CONSULT_MINUTES = 40;
+export const CONSULT_MINUTES = 30;
 export const CONTACT_EMAIL = "tamae@technoir-labs.net";
 export const AMAZON_AUTHOR_URL =
   "https://www.amazon.co.jp/stores/author/B0H1876FGT";
