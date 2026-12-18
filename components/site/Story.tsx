@@ -1,3 +1,4 @@
+import FilmTrailer from "./FilmTrailer";
 import TalkVideo from "./TalkVideo";
 
 /* 創業ストーリー。文章は本人の原文のまま。span は折り返してよい位置。 */
@@ -72,6 +73,7 @@ export default function Story() {
             <span className="ph">社会課題が</span>
             <span className="ph">ありました。</span>
           </p>
+          <FilmTrailer />
           </div>
         </section>
         <section aria-labelledby="ch2-h" className="mt-16 md:mt-20">
