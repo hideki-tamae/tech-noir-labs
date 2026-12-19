@@ -28,7 +28,7 @@ const areas = [
     name: "BLOCKCHAIN R&D",
     status: ["開発中", "研究対象"],
     tech: "IPFS / DID / VC / ZKP / DAO / DeFi / Layer 2 / Solana / x402 / USDC",
-    body: "分散型ストレージへの保存（IPFS）は開発中です。分散型ID、ゼロ知識証明、DAO、Solana、x402やUSDCを使うAIエージェントの決済などは研究対象です。",
+    body: "分散型ストレージへの保存（IPFS）は開発中です。Solanaは決済での利用経験があり、開発への活用は研究中です。分散型ID、ゼロ知識証明、DAO、x402やUSDCを使うAIエージェントの決済などは研究対象です。",
   },
 ];
 
