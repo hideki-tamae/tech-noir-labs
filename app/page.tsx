@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Web3Stack from "@/components/site/Web3Stack";
+import FutureVision from "@/components/site/FutureVision";
 import Autonomy from "@/components/site/Autonomy";
 import { ValueList, Vision } from "@/components/site/Mvv";
 import Offers from "@/components/site/Offers";
@@ -51,7 +52,7 @@ const pains = [
     situations: ["同じ説明を、AIに何度もしている。", "どこまで任せてよいか、決めきれない。"],
     fix: "仕事を「任せる」「確かめる」「人が決める」に分け、最初に試す業務を決めます。",
     support: ["業務の整理", "AIエージェントの設計"],
-    proof: { label: "実例：自社の10の役割を見る", href: "#team" },
+    proof: { label: "実例：自社の11の役割を見る", href: "#team" },
     action: { label: "無料で診断する", href: "https://tnl-ai-delegation.vercel.app", external: true },
   },
   {
@@ -278,6 +279,7 @@ export default function Home() {
       <Autonomy />
 
       <Web3Stack />
+      <FutureVision />
 
       {/* 情報漏えいへの備え */}
       <Section

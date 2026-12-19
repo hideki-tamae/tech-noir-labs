@@ -15,6 +15,7 @@ const roles = [
   { icon: "code", role: "開発", value: "思いついた構想を、触って確かめられる形にします。", status: "稼働中" },
   { icon: "play", role: "制作", value: "音楽・映像・ゲームを、企画から公開まで形にします。", status: "稼働中" },
   { icon: "card", role: "営業事務", value: "名刺交換のあとの下調べと、お礼メールの下書きを任せます。", status: "稼働中" },
+  { icon: "card", role: "決済・精算", value: "決済状況や取引記録を確認し、承認された条件に基づいて支払い・精算業務を支援します。", status: "稼働中" },
 ] as const;
 
 const trials = [
@@ -61,13 +62,13 @@ export default function OwnSystems() {
         eyebrow="OUR OWN OPERATIONS"
         title={
           <>
-            <span className="ph">10人分の役割を、</span>
+            <span className="ph">11人分の役割を、</span>
             <span className="ph">一人とAIで。</span>
           </>
         }
         lead="お客様に提案する前に、まず自社の仕事で使っています。任せるところはAIに任せ、送信や公開などの大事な判断は人が確かめます。"
       >
-        {/* 人は一人、AIの役割は10。言葉と同じ数を図で示す。 */}
+        {/* 人は一人、AIの役割は11。言葉と同じ数を図で示す。 */}
         <div className="mb-8 flex flex-col items-center gap-6 border border-white/15 bg-night-2 p-6 md:flex-row md:justify-center md:gap-10 md:p-8">
           <figure className="text-center">
             <Image
@@ -85,7 +86,7 @@ export default function OwnSystems() {
           </figure>
           <p aria-hidden="true" className="text-3xl font-bold text-gold-bright">＋</p>
           <figure className="text-center">
-            <div className="grid grid-cols-5 gap-3" aria-hidden="true">
+            <div className="mx-auto flex max-w-[22rem] flex-wrap justify-center gap-3" aria-hidden="true">
               {roles.map((r) => (
                 <span
                   key={r.role}
@@ -96,14 +97,14 @@ export default function OwnSystems() {
               ))}
             </div>
             <figcaption className="mt-3 text-sm font-semibold">
-              <span className="ph">AIの役割は10。</span>
+              <span className="ph">AIの役割は11。</span>
               <span className="ph">手を動かし続ける。</span>
             </figcaption>
           </figure>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
           {roles.map((r) => (
-            <li key={r.role} className="border border-white/15 bg-night-2 p-6">
+            <li key={r.role} className="border border-white/15 bg-night-2 p-6 last:col-span-full">
               <div className="flex items-center justify-between gap-3 text-gold-bright">
                 <Icon name={r.icon} />
                 <p className="text-xs font-semibold">{r.status}</p>
@@ -113,7 +114,7 @@ export default function OwnSystems() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-white/70">10人分は、稼働中の役割の数です。作業時間を測った値ではありません。</p>
+        <p className="mt-6 text-sm text-white/70">11人分は、稼働中の役割の数です。作業時間を測った値ではありません。</p>
         <div className="mt-8">
           <p className="mb-4 text-lg font-bold">あなたの会社では、どの役割から任せますか？</p>
           <PageCta href="#contact">任せたい役割を相談する</PageCta>

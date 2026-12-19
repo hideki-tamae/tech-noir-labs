@@ -6,7 +6,7 @@ const areas = [
     no: "01",
     name: "SMART CONTRACTS",
     status: ["実装済み", "テストネットで検証"],
-    tech: "Solidity / ERC-20 / ERC-721",
+    tech: "Ethereum / Solidity / ERC-20 / ERC-721",
     body: "トークン設計、スマートコントラクト、NFTの実装。",
   },
   {
@@ -27,8 +27,8 @@ const areas = [
     no: "04",
     name: "BLOCKCHAIN R&D",
     status: ["開発中", "研究対象"],
-    tech: "IPFS / DID / VC / ZKP / DAO / DeFi / Layer 2",
-    body: "分散型ストレージへの保存（IPFS）は開発中です。分散型ID、ゼロ知識証明、DAOなどは研究対象です。",
+    tech: "IPFS / DID / VC / ZKP / DAO / DeFi / Layer 2 / Solana / x402 / USDC",
+    body: "分散型ストレージへの保存（IPFS）は開発中です。分散型ID、ゼロ知識証明、DAO、Solana、x402やUSDCを使うAIエージェントの決済などは研究対象です。",
   },
 ];
 
@@ -74,7 +74,7 @@ export default function Web3Stack() {
           ))}
         </ol>
         <p className="mt-4 text-xs text-white/60">
-          検証は、テストネット（Sepolia）で行っています。本番のネットワークでの稼働ではありません。
+          Ethereum / Solidity の検証は、テストネット（Sepolia Testnet）で行っています。本番のネットワークでの稼働ではありません。
         </p>
       </div>
     </section>
